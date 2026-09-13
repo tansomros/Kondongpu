@@ -15,6 +15,9 @@ Public Class Price
             txtStartDate.Text = "01/01/" & Today.Year + 542
             txtEndDate.Text = Today.Date.ToString("dd/MM/yyyy")
             LoadYear()
+
+            ddlYear.SelectedValue = Today.Date.Year + 543
+
             LoadCompany()
             LoadCaneType()
             LoadPriceList()
@@ -74,6 +77,13 @@ Public Class Price
     End Sub
 
     Private Sub ddlYear_SelectedIndexChanged(sender As Object, e As EventArgs) Handles ddlYear.SelectedIndexChanged
+        If ddlYear.SelectedValue = "0" Then
+            txtStartDate.Text = "01/01/" & Today.Year + 542
+            txtEndDate.Text = Today.Date.ToString("dd/MM/yyyy")
+        Else
+            txtStartDate.Text = "01/01/" & ddlYear.SelectedValue
+            txtEndDate.Text = "01/12/" & StrNull2Zero(ddlYear.SelectedValue) + 1
+        End If
         LoadPriceList()
     End Sub
 End Class

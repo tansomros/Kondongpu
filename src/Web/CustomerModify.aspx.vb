@@ -112,12 +112,12 @@ Public Class CustomerModify
         dtL = ctlCus.Customer_GetByUID(CustomerUID)
         If dtL.Rows.Count > 0 Then
             With dtL.Rows(0)
-                hdCustomerUID.Value = .Item("UID")
-                txtCustomerID.Text = .Item("CustomerID")
+                hdCustomerUID.Value = String.Concat(.Item("UID"))
+                txtCustomerID.Text = String.Concat(.Item("CustomerID"))
 
                 ddlPrefix.SelectedValue = .Item("Prefix")
-                txtName.Text = .Item("FirstName")
-                txtSurname.Text = .Item("LastName")
+                txtName.Text = String.Concat(.Item("FirstName"))
+                txtSurname.Text = String.Concat(.Item("LastName"))
                 txtNickName.Text = String.Concat(.Item("NickName"))
 
                 txtAge.Text = String.Concat(.Item("Age"))
@@ -202,10 +202,10 @@ Public Class CustomerModify
             End If
         End If
 
-        If Len(Trim(txtCardID.Text)) < 13 Or Len(Trim(txtCustomerID.Text)) > 13 Then
-            ScriptManager.RegisterStartupScript(Me.Page, Me.GetType(), "MessageAlert", "openModalWarningInfo(this,'ผลการตรวจสอบ','กรุณาระบุเลขที่บัตรประชาชน ให้ถูกต้อง');", True)
-            Exit Sub
-        End If
+        'If Len(Trim(txtCardID.Text)) < 13 Or Len(Trim(txtCustomerID.Text)) > 13 Then
+        '    ScriptManager.RegisterStartupScript(Me.Page, Me.GetType(), "MessageAlert", "openModalWarningInfo(this,'ผลการตรวจสอบ','กรุณาระบุเลขที่บัตรประชาชน ให้ถูกต้อง');", True)
+        '    Exit Sub
+        'End If
 
         If txtName.Text = "" Or txtSurname.Text = "" Then
             ScriptManager.RegisterStartupScript(Me.Page, Me.GetType(), "MessageAlert", "openModalWarningInfo(this,'ผลการตรวจสอบ','กรุณาระบุชื่อลูกค้า');", True)
@@ -325,7 +325,7 @@ Public Class CustomerModify
 
     Private Sub LoadCar()
         Dim dtP As New DataTable
-        dtP = ctlCus.CarRegistration_GetByCustomer(txtCustomerID.Text)
+        dtP = ctlCus.CarRegistration_GetByCustomer(StrNull2Zero(hdCustomerUID.Value))
         If dtP.Rows.Count > 0 Then
             With grdCar
                 .Visible = True
