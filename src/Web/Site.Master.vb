@@ -12,6 +12,7 @@ Public Class Site
 
 
         If Not IsPostBack Then
+            lblYear.Text = Request.Cookies("CANEYEAR").Value
             LoadUserDetail()
             'LoadUserRole()
         End If

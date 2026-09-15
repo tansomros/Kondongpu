@@ -203,15 +203,6 @@ Partial Public Class BillDetail
     Protected WithEvents ddlAccount As Global.System.Web.UI.WebControls.DropDownList
 
     '''<summary>
-    '''txtDeductRef control.
-    '''</summary>
-    '''<remarks>
-    '''Auto-generated field.
-    '''To modify move field declaration from designer file to code-behind file.
-    '''</remarks>
-    Protected WithEvents txtDeductRef As Global.System.Web.UI.WebControls.TextBox
-
-    '''<summary>
     '''txtDeductAmount control.
     '''</summary>
     '''<remarks>
@@ -219,6 +210,15 @@ Partial Public Class BillDetail
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
     Protected WithEvents txtDeductAmount As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
+    '''txtDeductRef control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtDeductRef As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
     '''cmdAddDeduct control.

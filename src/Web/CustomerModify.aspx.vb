@@ -120,7 +120,23 @@ Public Class CustomerModify
                 txtSurname.Text = String.Concat(.Item("LastName"))
                 txtNickName.Text = String.Concat(.Item("NickName"))
 
-                txtAge.Text = String.Concat(.Item("Age"))
+                If String.Concat(.Item("BirthDate")) <> "" Then
+                    txtBirthDate.Text = DisplayShortDateTH(.Item("BirthDate"))
+                    Dim birthDate As DateTime = Convert.ToDateTime(.Item("BirthDate"))
+                    Dim today As DateTime = DateTime.Today
+                    Dim age As Integer = today.Year - birthDate.Year
+
+                    If birthDate.Date > today.AddYears(-age) Then
+                        age -= 1
+                    End If
+
+                    txtAge.Text = Math.Max(age, 0).ToString()
+                Else
+                    txtBirthDate.Text = ""
+                    txtAge.Text = String.Concat(.Item("Age"))
+                End If
+
+
                 txtCardID.Text = String.Concat(.Item("CardID"))
                 txtFamerCode.Text = String.Concat(.Item("FamerID"))
                 optSex.SelectedValue = String.Concat(.Item("Sex"))
@@ -212,25 +228,25 @@ Public Class CustomerModify
             Exit Sub
         End If
         If txtAddressNo.Text = "" Then
-                ScriptManager.RegisterStartupScript(Me.Page, Me.GetType(), "MessageAlert", "openModalWarningInfo(this,'ผลการตรวจสอบ','กรุณาระบุบ้านเลขที่/เลขที่ตั้ง');", True)
-                Exit Sub
-            End If
-            If txtSubDistrict.Text = "" Then
-                ScriptManager.RegisterStartupScript(Me.Page, Me.GetType(), "MessageAlert", "openModalWarningInfo(this,'ผลการตรวจสอบ','กรุณาระบุแขวง/ตำบล');", True)
-                Exit Sub
-            End If
-            If txtDistrict.Text = "" Then
-                ScriptManager.RegisterStartupScript(Me.Page, Me.GetType(), "MessageAlert", "openModalWarningInfo(this,'ผลการตรวจสอบ','กรุณาระบุเขต/อำเภอ');", True)
-                Exit Sub
-            End If
-            If txtZipCode.Text = "" Then
-                ScriptManager.RegisterStartupScript(Me.Page, Me.GetType(), "MessageAlert", "openModalWarningInfo(this,'ผลการตรวจสอบ','กรุณาระบุรหัสไปรษณีย์');", True)
-                Exit Sub
-            End If
-            If txtTel.Text = "" Then
-                ScriptManager.RegisterStartupScript(Me.Page, Me.GetType(), "MessageAlert", "openModalWarningInfo(this,'ผลการตรวจสอบ','กรุณาระบุเบอร์โทร');", True)
-                Exit Sub
-            End If
+            ScriptManager.RegisterStartupScript(Me.Page, Me.GetType(), "MessageAlert", "openModalWarningInfo(this,'ผลการตรวจสอบ','กรุณาระบุบ้านเลขที่/เลขที่ตั้ง');", True)
+            Exit Sub
+        End If
+        If txtSubDistrict.Text = "" Then
+            ScriptManager.RegisterStartupScript(Me.Page, Me.GetType(), "MessageAlert", "openModalWarningInfo(this,'ผลการตรวจสอบ','กรุณาระบุแขวง/ตำบล');", True)
+            Exit Sub
+        End If
+        If txtDistrict.Text = "" Then
+            ScriptManager.RegisterStartupScript(Me.Page, Me.GetType(), "MessageAlert", "openModalWarningInfo(this,'ผลการตรวจสอบ','กรุณาระบุเขต/อำเภอ');", True)
+            Exit Sub
+        End If
+        If txtZipCode.Text = "" Then
+            ScriptManager.RegisterStartupScript(Me.Page, Me.GetType(), "MessageAlert", "openModalWarningInfo(this,'ผลการตรวจสอบ','กรุณาระบุรหัสไปรษณีย์');", True)
+            Exit Sub
+        End If
+        If txtTel.Text = "" Then
+            ScriptManager.RegisterStartupScript(Me.Page, Me.GetType(), "MessageAlert", "openModalWarningInfo(this,'ผลการตรวจสอบ','กรุณาระบุเบอร์โทร');", True)
+            Exit Sub
+        End If
         'If txtEmail.Text = "" Then
         '    ScriptManager.RegisterStartupScript(Me.Page, Me.GetType(), "MessageAlert", "openModalWarningInfo(this,'ผลการตรวจสอบ','กรุณาระบุอีเมล');", True)
         '    Exit Sub
@@ -274,7 +290,7 @@ Public Class CustomerModify
             txtCustomerID.Text = ctlCus.RunningNumber_New("C")
         End If
 
-        ctlCus.Customer_Save(txtCustomerID.Text, ddlPrefix.SelectedValue, txtName.Text, txtSurname.Text, txtNickName.Text, StrNull2Zero(txtAge.Text), optSex.SelectedValue, txtCardID.Text, txtTel.Text, txtAddressNo.Text, txtMoo.Text, txtRoad.Text, txtSubDistrict.Text, txtDistrict.Text, ddlProvince.SelectedValue, ddlProvince.SelectedItem.Text, txtZipCode.Text, txtEmail.Text, txtLineID.Text, txtAccountNo.Text, txtAccountName.Text, ddlBank.SelectedValue, IsLoan, IsCane, StatusFlag, Request.Cookies("UserID").Value)
+        ctlCus.Customer_Save(txtCustomerID.Text, ddlPrefix.SelectedValue, txtName.Text, txtSurname.Text, txtNickName.Text, ConvertStrDate2DBDate(txtBirthDate.Text), StrNull2Zero(txtAge.Text), optSex.SelectedValue, txtCardID.Text, txtTel.Text, txtAddressNo.Text, txtMoo.Text, txtRoad.Text, txtSubDistrict.Text, txtDistrict.Text, ddlProvince.SelectedValue, ddlProvince.SelectedItem.Text, txtZipCode.Text, txtEmail.Text, txtLineID.Text, txtAccountNo.Text, txtAccountName.Text, ddlBank.SelectedValue, IsLoan, IsCane, StatusFlag, Request.Cookies("UserID").Value)
 
         If hdCustomerUID.Value = "" Then
             ctlCus.RunningNumber_Update("C")

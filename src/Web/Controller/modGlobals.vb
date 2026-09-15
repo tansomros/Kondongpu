@@ -84,11 +84,8 @@ Public Module modGlobal
     Public Const ACTION_DONE As String = "4"  ' ดำเนินการประเมินแล้ว 
     Public Const ACTION_REJECT As String = "5" 'ไม่อนุมัติ ส่งกลับให้ประเมินใหม่
 
-
-    'Public Const LEGAL_REG As String = "1" ' ลงทะเบียน
-    'Public Const LEGAL_WAIT As String = "2" 'รอการอนุมัติ 
-    'Public Const LEGAL_APPROVED As String = "3" 'อนุมัติแล้ว  
-    'Public Const LEGAL_DONE As String = "4"  ' ดำเนินการประเมินแล้ว 
+    Public Const CFG_CANEYEAR As String = "CANEYEAR" ' 
+    Public Const CFG_LOANYEAR As String = "CANEYEAR" '  
 
 
 #Region "Running Code"

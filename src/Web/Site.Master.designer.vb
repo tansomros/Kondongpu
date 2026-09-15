@@ -41,6 +41,15 @@ Partial Public Class Site
     Protected WithEvents ScriptManager1 As Global.System.Web.UI.ScriptManager
 
     '''<summary>
+    '''lblYear control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents lblYear As Global.System.Web.UI.WebControls.Label
+
+    '''<summary>
     '''imgUser2 control.
     '''</summary>
     '''<remarks>

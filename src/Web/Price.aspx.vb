@@ -16,11 +16,13 @@ Public Class Price
             txtEndDate.Text = Today.Date.ToString("dd/MM/yyyy")
             LoadYear()
 
-            ddlYear.SelectedValue = Today.Date.Year + 543
+            ddlYear.SelectedValue = Request.Cookies("CANEYEAR").Value
 
             LoadCompany()
             LoadCaneType()
-            LoadPriceList()
+            setDate()
+
+            'LoadPriceList()
         End If
     End Sub
     Private Sub LoadYear()
@@ -77,6 +79,10 @@ Public Class Price
     End Sub
 
     Private Sub ddlYear_SelectedIndexChanged(sender As Object, e As EventArgs) Handles ddlYear.SelectedIndexChanged
+        setDate()
+    End Sub
+
+    Private Sub setDate()
         If ddlYear.SelectedValue = "0" Then
             txtStartDate.Text = "01/01/" & Today.Year + 542
             txtEndDate.Text = Today.Date.ToString("dd/MM/yyyy")

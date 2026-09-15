@@ -26,6 +26,10 @@ Public Class PriceModify
             DisableControl()
             If Not IsNothing(Request("id")) Then
                 LoadPriceData()
+                ddlYear.Enabled = False
+            Else
+                ddlYear.SelectedValue = Request.Cookies("CANEYEAR").Value
+                ddlYear.Enabled = True
             End If
         End If
 

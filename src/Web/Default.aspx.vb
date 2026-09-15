@@ -1,5 +1,7 @@
 ﻿
 
+Imports System.Runtime.Remoting.Metadata.W3cXsd2001
+
 Public Class _Default
     Inherits Page
     Dim dt As New DataTable
@@ -55,7 +57,8 @@ Public Class _Default
             'Dim ckLoginLocationUID As New HttpCookie("LoginLocationUID")
             Dim ckROLE_ID As New HttpCookie("ROLE_ID")
 
-            'Dim ckPAYEAR As New HttpCookie("PAYEAR")
+            Dim ckCaneYear As New HttpCookie("CANEYEAR")
+            Dim ckLoanYear As New HttpCookie("LOANYEAR")
 
             ckUserID.Value = dt.Rows(0).Item("UserID")
             ckUsername.Value = String.Concat(dt.Rows(0).Item("Username")).ToString()
@@ -67,85 +70,28 @@ Public Class _Default
             'ckLoginLocationUID.Value = String.Concat(dt.Rows(0)("LocationUID"))
             ckROLE_ID.Value = DBNull2Zero(dt.Rows(0)("RoleID"))
 
+            Dim ctlCfg As New SystemConfigController()
+            ckCaneYear.Value = ctlCfg.SystemConfig_GetByCode(CFG_CANEYEAR)
+            ckLoanYear.Value = ctlCfg.SystemConfig_GetByCode(CFG_LOANYEAR)
 
-            'iCPACookie("userid") = dt.Rows(0).Item("UserID")
-            'iCPACookie("username") = String.Concat(dt.Rows(0).Item("Username")).ToString()
-            'iCPACookie("Password") = enc.DecryptString(dt.Rows(0).Item("Passwords"), True)
-            'iCPACookie("LastLogin") = String.Concat(dt.Rows(0).Item("LastLogin"))
-            'iCPACookie("NameOfUser") = String.Concat(dt.Rows(0).Item("DisplayName"))
-            'iCPACookie("LoginPersonUID") = dt.Rows(0).Item("UserID")
-            'iCPACookie("LoginLocationUID") = dt.Rows(0).Item("LocationUID")
-            'iCPACookie("ROLE_ID") = dt.Rows(0).Item("RoleID")
-            ''iCPACookie("ROLE_USR") = False
-            ''iCPACookie("ROLE_APP") = False
-            ''iCPACookie("ROLE_SPA") = False
-
-
-            Dim iCPACookie As HttpCookie = New HttpCookie("KDP")
-            iCPACookie("UserID") = dt.Rows(0).Item("UserID")
+            Dim KDPCookie As HttpCookie = New HttpCookie("KDP")
+            KDPCookie("UserID") = dt.Rows(0).Item("UserID")
 
             Response.Cookies.Add(ckUserID)
             Response.Cookies.Add(ckUsername)
             Response.Cookies.Add(ckPassword)
-            'Response.Cookies.Add(ckLoginUser)
             Response.Cookies.Add(ckNameOfUser)
             Response.Cookies.Add(ckLastLogin)
             Response.Cookies.Add(ckPositionName)
-            'Response.Cookies.Add(ckLoginLocationUID)
             Response.Cookies.Add(ckROLE_ID)
-
-            'ckUserID.Expires = acc.GET_DATE_SERVER().AddMinutes(60)
-
-            iCPACookie.Expires = acc.GET_DATE_SERVER().AddMinutes(60)
-            Response.Cookies.Add(iCPACookie)
+            Response.Cookies.Add(ckCaneYear)
+            Response.Cookies.Add(ckLoanYear)
 
 
-
-            'If Request.Cookies("UserProfileID") <> 1 Then
-            '    Dim ctlC As New CourseController
-            '    Request.Cookies("ROLE_ADV") = ctlC.CoursesCoordinator_CheckStatus(Request.Cookies("ProfileID"))
-            'End If
-
-            'Dim ctlCfg As New SystemConfigController()
-            'Request.Cookies("EDUYEAR") = ctlCfg.SystemConfig_GetByCode(CFG_EDUYEAR)
-            'Request.Cookies("ASSMYEAR") = ctlCfg.SystemConfig_GetByCode(CFG_ASSMYEAR)
-
+            KDPCookie.Expires = acc.GET_DATE_SERVER().AddMinutes(60)
+            Response.Cookies.Add(KDPCookie)
             genLastLog()
-            'acc.User_GenLogfile(txtUsername.Text, ACTTYPE_LOG, "Users", "", "")
-
-            'Dim rd As New UserRoleController
-
-            'dt = rd.UserAccessGroup_GetByUID(dt.Rows(0).Item("UserID"))
-            'If dt.Rows.Count > 0 Then
-
-            '    For i = 0 To dt.Rows.Count - 1
-            '        Select Case dt.Rows(i)("UserGroupUID")
-            '            Case 1   'Customer Admin
-            '                iCPACookie("ROLE_ID").value = 3
-            '                Request.Cookies("ROLE_ID").value = 3
-            '            Case 2  'Customer User
-            '                iCPACookie("ROLE_USR") = True
-            '                Request.Cookies("ROLE_USR") = True
-            '            Case 3 'Approver
-            '                iCPACookie("ROLE_APP") = True
-            '                Request.Cookies("ROLE_APP") = True
-            '            Case 9  'NPC-SE Administrator
-            '                iCPACookie("ROLE_ID").value = 3
-            '                Request.Cookies("ROLE_ID").value = 3
-            '        End Select
-            '    Next
-
-            'End If
-
-            'Select Case Request.Cookies("UserProfileID")
-            '    Case 1 'Customer
-            '        Response.Redirect("Default.aspx")
-            '    Case 2, 3 'Teacher
-            '        Response.Redirect("Default.aspx")
-            '    Case 4 'Admin
             Response.Redirect("Home.aspx?p=h")
-            'End Select
-
         Else
             ScriptManager.RegisterStartupScript(Me.Page, Me.GetType(), "MessageAlert", "openModalWarningAlert(this,'ผลการตรวจสอบ','Username  หรือ Password ไม่ถูกต้อง');", True)
             Exit Sub

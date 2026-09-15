@@ -684,8 +684,23 @@ Public Class BaseClass : Inherits ApplicationBaseClass
         SQL &= "'," & yCode & ",0)"
         ExecuteDataQuery(SQL)
     End Sub
-    Public Sub RunningNumber_Update(ByVal tCode As String)
-        SqlHelper.ExecuteNonQuery(ConnectionString, "Running_Update", tCode)
+    Public Sub RunningNumber_Update(ByVal tCode As String, Optional iYear As Integer = 0)
+        Dim iY As Integer
+        Dim strY As String = ""
+
+        If iYear = 0 Then
+            iY = GET_DATE_SERVER.Date.Year
+        Else
+            iY = iYear
+        End If
+        If iY < 2500 Then
+            strY = (iY + 543).ToString.Trim
+        Else
+            strY = iY.ToString.Trim
+        End If
+        strY = Right(strY, 2)
+
+        SqlHelper.ExecuteNonQuery(ConnectionString, "Running_Update", tCode, strY)
     End Sub
 
     'Public Function genReciveNumber(ByVal code As String) As String

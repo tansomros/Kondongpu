@@ -308,15 +308,7 @@
                                             <asp:DropDownList ID="ddlAccount" runat="server"
                                                 CssClass="form-control select2" AutoPostBack="True"></asp:DropDownList>
                                         </div>
-                                    </div>
-                                    <div class="col-lg-6 col-md-3 col-xl-3">
-                                        <div class="form-group">
-                                            <label>เลขที่บิล</label>
-                                            <asp:TextBox ID="txtDeductRef" runat="server"
-                                                CssClass="form-control text-center text-bold" BackColor="#FFFFFF">
-                                            </asp:TextBox>
-                                        </div>
-                                    </div>
+                                    </div>   
                                     <div class="col-lg-6 col-md-3 col-xl-3">
                                         <div class="form-group">
                                             <label>จำนวน</label>
@@ -330,6 +322,16 @@
                                             </div>
                                         </div>
                                     </div>
+
+                                    <div class="col-lg-6 col-md-3 col-xl-3">
+                                        <div class="form-group">
+                                            <label>Remark</label>
+                                            <asp:TextBox ID="txtDeductRef" runat="server"
+                                                CssClass="form-control text-center text-bold" BackColor="#FFFFFF">
+                                            </asp:TextBox>
+                                        </div>
+                                    </div>
+                                
                                     <div class="col-lg-6 col-md-2 col-xl-2 pt-4">
                                         <asp:Button ID="cmdAddDeduct" CssClass="btn btn-success" runat="server"
                                             Text="เพิ่ม" Width="60px" />

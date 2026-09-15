@@ -388,7 +388,7 @@ Public Class BillDetail
         End If
 
         If lblBillNumber.Text = "Auto ID" Then
-            lblBillNumber.Text = objDB.RunningNumber_New("K")
+            lblBillNumber.Text = objDB.RunningNumber_New("K", StrNull2Zero(Request.Cookies("CANEYEAR").Value))
             hdBillUID.Value = "0"
         End If
 
@@ -396,7 +396,7 @@ Public Class BillDetail
         InsertBillDetail()
 
         If hdBillUID.Value = "0" Then
-            ctlC.RunningNumber_Update("K")
+            ctlC.RunningNumber_Update("K", StrNull2Zero(Request.Cookies("CANEYEAR").Value))
             hdBillUID.Value = "1"
         End If
 
@@ -408,8 +408,8 @@ Public Class BillDetail
     End Sub
     Private Sub CreateBill()
 
-        ctlS.Bill_Save(lblBillNumber.Text _
-                       , ConvertStrDate2DBString(txtBillDate.Text) _
+        ctlS.Bill_Save(StrNull2Zero(Request.Cookies("CANEYEAR").Value), lblBillNumber.Text _
+                       , ConvertStrDate2DBDate(txtBillDate.Text) _
                        , StrNull2Zero(ddlCompany.SelectedValue) _
                        , StrNull2Zero(ddlCustomer.SelectedValue) _
                        , CDbl(lblTotalWeight.Text) _
@@ -417,7 +417,7 @@ Public Class BillDetail
                        , CDbl(lblTotalDeduct.Text) _
                        , CDbl(lblBalance.Text) _
                        , txtRemark.Text _
-                       , StrNull2Zero(Request.Cookies("UserID").Value))
+                       , StrNull2Zero(Request.Cookies("UserID").Value), ConvertStrDate2DBString(txtBillDate.Text))
     End Sub
     Private Sub InsertBillDetail()
         Dim i As Integer
@@ -443,6 +443,7 @@ Public Class BillDetail
                                   , "A" _
                                   , Request.Cookies("UserID").Value _
                                   , DBNull2Zero(.Item("ACCID")) _
+                                  , ConvertStrDate2DBDate(.Item("SendDate")) _
                                   , DBNull2Zero(.Item("iSendDate")))
                 End If
             End With
@@ -568,7 +569,7 @@ Public Class BillDetail
         End If
 
         'ตรวจสอบซ้ำในฐานข้อมูล
-        If ctlS.BillDetail_ChkDupBillReceipt(txtBillReference.Text, ddlCompany.SelectedValue) Then
+        If ctlS.BillDetail_ChkDupBillReceipt(StrNull2Zero(Request.Cookies("CANEYEAR").Value), txtBillReference.Text, ddlCompany.SelectedValue) Then
             Return True
         End If
 

@@ -76,7 +76,23 @@
                                                         <label>ชื่อเล่น</label>
                                                         <asp:TextBox ID="txtNickName" runat="server" CssClass="form-control text-center"></asp:TextBox>
                                                     </div>
-                                                </div>
+                                                </div>                         
+                                                   <div class="col-md-3">
+                                                   <div class="form-group">
+                                                       <label>วันเกิด</label>
+                                                       <div class="input-group">
+                                                           <asp:TextBox ID="txtBirthDate" runat="server"
+                                                               CssClass="form-control text-center" autocomplete="off"
+                                                               data-date-format="dd/mm/yyyy" data-date-language="th-th"
+                                                               data-provide="datepicker" onkeyup="chkstr(this,this.value)">
+                                                           </asp:TextBox>
+                                                           <div class="input-group-append">
+                                                               <span class="input-group-text"><i
+                                                                       class="fa lnr-calendar-full"></i></span>
+                                                           </div>
+                                                       </div>
+                                                   </div>
+                                               </div> 
                                                 <div class="col-md-2">
                                                     <div class="form-group">
                                                         <label>อายุ</label>

@@ -68,6 +68,7 @@ Public Class CustomerController
            , ByVal FirstName As String _
            , ByVal LastName As String _
            , ByVal NickName As String _
+           , ByVal BirthDate As String _
            , ByVal Age As Integer _
            , ByVal Sex As String _
            , ByVal CardID As String _
@@ -94,7 +95,7 @@ Public Class CustomerController
            , FirstName _
            , LastName _
            , NickName _
-           , Age _
+           , BirthDate, Age _
            , Sex _
            , CardID _
            , Tel _

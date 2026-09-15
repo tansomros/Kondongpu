@@ -95,6 +95,15 @@ Partial Public Class CustomerModify
     Protected WithEvents txtNickName As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
+    '''txtBirthDate control.
+    '''</summary>
+    '''<remarks>
+    '''Auto-generated field.
+    '''To modify move field declaration from designer file to code-behind file.
+    '''</remarks>
+    Protected WithEvents txtBirthDate As Global.System.Web.UI.WebControls.TextBox
+
+    '''<summary>
     '''txtAge control.
     '''</summary>
     '''<remarks>

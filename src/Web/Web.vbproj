@@ -211,6 +211,7 @@
   <ItemGroup>
     <Content Include="Bill.aspx" />
     <Content Include="BillDetail.aspx" />
+    <Content Include="DataConfig.aspx" />
     <Content Include="DocumentViewer.aspx" />
     <Content Include="LoanPay.aspx" />
     <Content Include="PriceModify.aspx" />
@@ -320,6 +321,13 @@
       <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="Controller\ThaiBahtFunction.vb" />
+    <Compile Include="DataConfig.aspx.designer.vb">
+      <DependentUpon>DataConfig.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DataConfig.aspx.vb">
+      <DependentUpon>DataConfig.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="DocumentViewer.aspx.designer.vb">
       <DependentUpon>DocumentViewer.aspx</DependentUpon>
     </Compile>

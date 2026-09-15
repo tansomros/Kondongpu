@@ -25,8 +25,8 @@ Public Class BillController
         ds = SqlHelper.ExecuteDataset(ConnectionString, GetFullyQualifiedName("Bill_GetByUID"), PUID)
         Return ds.Tables(0)
     End Function
-    Public Function BillDetail_ChkDupBillReceipt(ByVal BillRef As String, CompUID As String) As Boolean
-        ds = SqlHelper.ExecuteDataset(ConnectionString, GetFullyQualifiedName("BillDetail_ChkDupBillReceipt"), BillRef, CompUID)
+    Public Function BillDetail_ChkDupBillReceipt(ByVal CaneYear As Integer, ByVal BillRef As String, CompUID As String) As Boolean
+        ds = SqlHelper.ExecuteDataset(ConnectionString, GetFullyQualifiedName("BillDetail_ChkDupBillReceipt"), CaneYear, BillRef, CompUID)
         If ds.Tables(0).Rows(0)(0) > 0 Then
             Return True
         Else
@@ -51,7 +51,7 @@ Public Class BillController
     End Function
 
 
-    Public Function Bill_Save(BillNumber As String _
+    Public Function Bill_Save(BillYear As Integer, BillNumber As String _
          , BillDate As String _
          , CompanyUID As Integer _
          , CustomerUID As Integer _
@@ -60,9 +60,9 @@ Public Class BillController
          , TotalDeduct As Double _
          , Balance As Double _
          , Remark As String _
-         , Cuser As Integer) As Integer
-        Return SqlHelper.ExecuteNonQuery(ConnectionString, GetFullyQualifiedName("Bill_Save"), BillNumber _
-         , StrNull2Zero(BillDate) _
+         , Cuser As Integer, BillingDate As Integer) As Integer
+        Return SqlHelper.ExecuteNonQuery(ConnectionString, GetFullyQualifiedName("Bill_Save"), BillYear, BillNumber _
+         , BillDate _
          , CompanyUID _
          , CustomerUID _
          , TotalWeight _
@@ -70,15 +70,15 @@ Public Class BillController
          , TotalDeduct _
          , Balance _
          , Remark _
-         , Cuser)
+         , Cuser, BillingDate)
     End Function
     Public Function BillDetail_GetByBillNumber(BillNumber As String) As DataTable
         ds = SqlHelper.ExecuteDataset(ConnectionString, GetFullyQualifiedName("BillDetail_GetByBillNumber"), BillNumber)
         Return ds.Tables(0)
     End Function
-    Public Function BillDetail_Add(ByVal BillNumber As String, ByVal BillReference As String, ByVal CarRegisNumber As String, ByVal CaneTypeUID As Integer, ByVal Weight As Double, ByVal UnitPrice As Double, ByVal NetPrice As Double, ByVal GasPrice As Double, ByVal NetBalance As Double, ByVal BillFlag As String, ByVal Remark As String, ByVal StatusFlag As String, ByVal CUser As Integer, ByVal ACCID As Integer, SendDate As Integer) As Integer
+    Public Function BillDetail_Add(ByVal BillNumber As String, ByVal BillReference As String, ByVal CarRegisNumber As String, ByVal CaneTypeUID As Integer, ByVal Weight As Double, ByVal UnitPrice As Double, ByVal NetPrice As Double, ByVal GasPrice As Double, ByVal NetBalance As Double, ByVal BillFlag As String, ByVal Remark As String, ByVal StatusFlag As String, ByVal CUser As Integer, ByVal ACCID As Integer, SendDate As String, SendDate2 As Integer) As Integer
 
-        Return SqlHelper.ExecuteNonQuery(ConnectionString, GetFullyQualifiedName("BillDetail_Add"), BillNumber, BillReference, CarRegisNumber, CaneTypeUID, Weight, UnitPrice, NetPrice, GasPrice, NetBalance, BillFlag, Remark, StatusFlag, CUser, ACCID, SendDate)
+        Return SqlHelper.ExecuteNonQuery(ConnectionString, GetFullyQualifiedName("BillDetail_Add"), BillNumber, BillReference, CarRegisNumber, CaneTypeUID, Weight, UnitPrice, NetPrice, GasPrice, NetBalance, BillFlag, Remark, StatusFlag, CUser, ACCID, SendDate, SendDate2)
     End Function
     Public Function BillDetail_DeleteByBillNumber(ByVal BillNumber As String) As Integer
         Return SqlHelper.ExecuteNonQuery(ConnectionString, GetFullyQualifiedName("BillDetail_DeleteByBillNumber"), BillNumber)

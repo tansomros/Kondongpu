@@ -4,7 +4,7 @@ Public Class SystemConfigController
     Dim ds As New DataSet
 
     Public Function SystemConfig_Get() As DataTable
-        SQL = "select * from SystemConfig order by itemID "
+        SQL = "select * from SystemConfig order by UID "
         ds = SqlHelper.ExecuteDataset(ConnectionString, CommandType.Text, SQL)
         Return ds.Tables(0)
     End Function
