@@ -373,7 +373,7 @@
                                 <% Else %>
                                 <li><a href="Bill.aspx?m=list"><i class="metismenu-icon lnr-list"></i>รายการใบเสร็จ</a></li>
                                 <% End If %>
- <% If Convert.ToInt32(Request.Cookies("ROLE_ID").Value) <= 2 Then%>
+ <% If CurrentRoleId <= 2 Then%>
                                 <% If Request("m") = "comp" Then  %>
                                 <li><a class="mm-active" href="Company.aspx?m=comp"><i class="metismenu-icon lnr-apartment"></i>โรงงาน/บริษัท</a></li>
                                 <% Else %>
@@ -478,7 +478,7 @@
 
 
 
-                                <% If Convert.ToInt32(Request.Cookies("ROLE_ID").Value) <= 2 Then%>
+                                <% If CurrentRoleId <= 2 Then%>
                                 
                                 <li class="app-sidebar__heading">Admin</li>
 
@@ -512,6 +512,12 @@
                                          <li><a class="mm-active" href="Account.aspx?m=master&s=ac"><i class="metismenu-icon lnr-leaf"></i><span>รายการบัญชี</span></a></li>
                                          <% Else%>
                                          <li><a href="Account.aspx?m=master&s=ac"><i class="metismenu-icon lnr-leaf"></i><span>รายการบัญชี</span></a></li>
+                                         <% End If%>
+
+                                         <% If Request("s") = "pt" Then%>
+                                         <li><a class="mm-active" href="PeriodTime.aspx?m=master&s=pt"><i class="metismenu-icon lnr-calendar-full"></i><span>รอบระยะเวลารับอ้อย</span></a></li>
+                                         <% Else%>
+                                         <li><a href="PeriodTime.aspx?m=master&s=pt"><i class="metismenu-icon lnr-calendar-full"></i><span>รอบระยะเวลารับอ้อย</span></a></li>
                                          <% End If%>
 
                                      </ul>

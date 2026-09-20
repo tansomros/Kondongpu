@@ -65,7 +65,7 @@
         If dt.Rows.Count > 0 Then
             With dt.Rows(0)
                 isAdd = False
-                Me.txtUID.Text = String.Concat(dt.Rows(0)("UID"))
+                Me.txtAccountId.Text = String.Concat(dt.Rows(0)("AccountId"))
                 txtName.Text = String.Concat(dt.Rows(0)("AccountName"))
                 txtRemark.Text = String.Concat(dt.Rows(0)("Remark"))
             End With
@@ -74,26 +74,26 @@
     End Sub
 
     Private Sub ClearData()
-        Me.txtUID.Text = ""
-        txtUID.Text = ""
+        Me.txtAccountId.Text = ""
+        txtAccountId.Text = ""
         txtName.Text = ""
         txtRemark.Text = ""
     End Sub
 
 
     Protected Sub cmdSave_Click(sender As Object, e As EventArgs) Handles cmdSave.Click
-        If txtUID.Text = "" Or txtName.Text = "" Then
+        If txtAccountId.Text = "" Or txtName.Text = "" Then
             ScriptManager.RegisterStartupScript(Me.Page, Me.GetType(), "MessageAlert", "openModalWarningInfo(this,'ผลการตรวจสอบ','กรุณากรอกข้อมูลให้ครบถ้วน');", True)
             Exit Sub
         End If
-        If StrNull2Zero(txtUID.Text) = 0 Then
+        If StrNull2Zero(txtAccountId.Text) = 0 Then
             If ctlA.Account_CheckDuplicate(txtName.Text) Then
                 ScriptManager.RegisterStartupScript(Me.Page, Me.GetType(), "MessageAlert", "openModalWarningInfo(this,'ผลการตรวจสอบ','ชื่อประเภทอ้อยนี้มีอยู่่ในระบบแล้ว');", True)
                 Exit Sub
             End If
         End If
 
-        ctlA.Account_Save(StrNull2Zero(txtUID.Text), txtName.Text, txtRemark.Text)
+        ctlA.Account_Save(StrNull2Zero(txtAccountId.Text), txtName.Text, txtRemark.Text)
         grdData.PageIndex = 0
         LoadAccountToGrid()
         ClearData()
@@ -109,7 +109,7 @@
     End Sub
 
     Private Sub cmdDelete_Click(sender As Object, e As EventArgs) Handles cmdDelete.Click
-        ctlA.Account_Delete(StrNull2Zero(txtUID.Text))
+        ctlA.Account_Delete(StrNull2Zero(txtAccountId.Text))
         grdData.PageIndex = 0
         LoadAccountToGrid()
     End Sub

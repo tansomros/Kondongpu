@@ -42,7 +42,7 @@
                              Font-Bold="False" AllowPaging="True">
                         <RowStyle BackColor="#F7F7F7" />
                         <columns>
-                            <asp:BoundField DataField="UID" HeaderText="Id" >
+                            <asp:BoundField DataField="AccountId" HeaderText="Id" >
                             <ItemStyle HorizontalAlign="Center" Width="30px" />
                             </asp:BoundField>
                             <asp:BoundField DataField="AccountName" HeaderText="Name" >
@@ -54,9 +54,9 @@
                              <asp:TemplateField>
               <itemtemplate>
                     <asp:linkButton ID="imgEdit" runat="server"  Text="แก้ไข" CssClass="btn btn-primary" Width="60"
-                                    CommandArgument='<%# DataBinder.Eval(Container.DataItem, "UID") %>' />  
+                                    CommandArgument='<%# DataBinder.Eval(Container.DataItem, "AccountId") %>' />  
                    <asp:linkButton ID="imgDel" runat="server"  Text="ลบ" CssClass="btn btn-danger" Width="60"
-                                    CommandArgument='<%# DataBinder.Eval(Container.DataItem, "UID") %>' />  
+                                    CommandArgument='<%# DataBinder.Eval(Container.DataItem, "AccountId") %>' />  
                                  </itemtemplate>
               <itemstyle HorizontalAlign="Center" VerticalAlign="Middle" Width="140px" />          
             </asp:TemplateField>
@@ -71,7 +71,7 @@
                         <PagerStyle CssClass="pagination-kdp" HorizontalAlign="Center" />
                      </asp:GridView>                                 
     </div>        </div>
-            <!-- /.box-body    <a href="LocationDetail?m=v&id=< % =String.Concat(row("UID")) %>" class="font-icon-button"><i class="fa fa-file-pdf" aria-hidden="true"></i> ดูรายละเอียด</a> -->
+            <!-- /.box-body    <a href="LocationDetail?m=v&id=< % =String.Concat(row("AccountId")) %>" class="font-icon-button"><i class="fa fa-file-pdf" aria-hidden="true"></i> ดูรายละเอียด</a> -->
           </div>
 
 
@@ -89,7 +89,7 @@
    <div class="col-md-2">
           <div class="form-group">
             <label>ID</label>
-              <asp:TextBox ID="txtUID" runat="server" cssclass="form-control text-center"  ReadOnly="True"></asp:TextBox>
+              <asp:TextBox ID="txtAccountId" runat="server" cssclass="form-control text-center"></asp:TextBox>
           </div>
         </div>         
 

@@ -58,7 +58,7 @@
                                     <td><a href="UserModify?m=u&s=u&uid=<% =String.Concat(row("UserID")) %>"><% =String.Concat(row("DisplayName")) %> </a></td>
                                 
                                     <td class="text-center"><% =String.Concat(row("RoleName")) %></td>   
-                                      <td class="text-center"><% =String.Concat(row("LastLoginDate2")) %></td>  
+                                      <td class="text-center"><% =String.Concat(row("LastLoginDate")) %></td>  
                                     <td class="text-center">
                                        <% If String.Concat(row("StatusFlag")) = "A" Then%>
                                          <asp:Image ID="imgStatus" runat="server" ImageUrl="images/icon-ok.png" />

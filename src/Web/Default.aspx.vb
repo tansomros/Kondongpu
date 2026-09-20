@@ -26,7 +26,10 @@ Public Class _Default
         If Not IsPostBack Then
             If Request("logout") = "y" Then
                 Session.Abandon()
-                Request.Cookies("userid").Value = Nothing
+                Dim userCookie As HttpCookie = Request.Cookies("UserID")
+                If userCookie IsNot Nothing Then
+                    userCookie.Value = Nothing
+                End If
             End If
             txtUsername.Focus()
         End If
@@ -71,11 +74,30 @@ Public Class _Default
             ckROLE_ID.Value = DBNull2Zero(dt.Rows(0)("RoleID"))
 
             Dim ctlCfg As New SystemConfigController()
-            ckCaneYear.Value = ctlCfg.SystemConfig_GetByCode(CFG_CANEYEAR)
-            ckLoanYear.Value = ctlCfg.SystemConfig_GetByCode(CFG_LOANYEAR)
+            Dim caneYear As String = ctlCfg.SystemConfig_GetByCode(CFG_CANEYEAR)
+            Dim loanYear As String = ctlCfg.SystemConfig_GetByCode(CFG_LOANYEAR)
+
+            If String.IsNullOrWhiteSpace(caneYear) OrElse String.IsNullOrWhiteSpace(loanYear) Then
+                ScriptManager.RegisterStartupScript(Me.Page, Me.GetType(), "MessageAlert",
+                                                    "openModalWarningAlert(this,'ผลการตรวจสอบ','ไม่พบการตั้งค่า CANEYEAR หรือ LOANYEAR กรุณาตรวจสอบเมนูตั้งค่าระบบ');", True)
+                Exit Sub
+            End If
+
+            ckCaneYear.Value = caneYear
+            ckLoanYear.Value = loanYear
+
+            ConfigureLoginCookie(ckCaneYear)
+            ConfigureLoginCookie(ckLoanYear)
 
             Dim KDPCookie As HttpCookie = New HttpCookie("KDP")
             KDPCookie("UserID") = dt.Rows(0).Item("UserID")
+            KDPCookie("RoleID") = ckROLE_ID.Value
+            KDPCookie("CANEYEAR") = caneYear
+            KDPCookie("LOANYEAR") = loanYear
+
+            ConfigureLoginCookie(ckUserID)
+            ConfigureLoginCookie(ckROLE_ID)
+            ConfigureLoginCookie(KDPCookie)
 
             Response.Cookies.Add(ckUserID)
             Response.Cookies.Add(ckUsername)
@@ -88,7 +110,6 @@ Public Class _Default
             Response.Cookies.Add(ckLoanYear)
 
 
-            KDPCookie.Expires = acc.GET_DATE_SERVER().AddMinutes(60)
             Response.Cookies.Add(KDPCookie)
             genLastLog()
             Response.Redirect("Home.aspx?p=h")
@@ -115,7 +136,15 @@ Public Class _Default
     End Sub
 
     Private Sub genLastLog() ' เก็บวันเวลาที่ User เข้าใช้ระบบครั้งล่าสุด
-        acc.User_LastLog2_Update(txtUsername.Text)
+        acc.User_LastLog_Update(txtUsername.Text)
+    End Sub
+
+    Private Sub ConfigureLoginCookie(cookie As HttpCookie)
+        cookie.HttpOnly = True
+        cookie.Secure = Request.IsSecureConnection
+        cookie.SameSite = SameSiteMode.Lax
+        cookie.Path = If(String.IsNullOrEmpty(Request.ApplicationPath), "/", Request.ApplicationPath)
+        cookie.Expires = acc.GET_DATE_SERVER().AddMinutes(60)
     End Sub
 
 End Class

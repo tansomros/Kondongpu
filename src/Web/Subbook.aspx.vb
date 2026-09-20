@@ -65,7 +65,7 @@ Public Class Subbook
         Bdate = ConvertStrDate2DBString(txtStartDate.Text)
         Edate = ConvertStrDate2DBString(txtEndDate.Text)
 
-        dtREQ = ctlR.Bill_GetByDate(Bdate, Edate)
+        dtREQ = ctlR.Subbook_GetByDate(Bdate, Edate)
         Dim totalR, totalP As Double
         totalP = 0
         totalR = 0

@@ -212,9 +212,11 @@
     <Content Include="Bill.aspx" />
     <Content Include="BillDetail.aspx" />
     <Content Include="DataConfig.aspx" />
+    <Content Include="Database\BillLoanPayment_Sync.sql" />
     <Content Include="DocumentViewer.aspx" />
     <Content Include="LoanPay.aspx" />
     <Content Include="PriceModify.aspx" />
+    <Content Include="PeriodTime.aspx" />
     <Content Include="AgreementNew.aspx" />
     <Content Include="Account.aspx" />
     <Content Include="Cane.aspx" />
@@ -349,6 +351,13 @@
       <DependentUpon>PriceModify.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
+    <Compile Include="PeriodTime.aspx.designer.vb">
+      <DependentUpon>PeriodTime.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PeriodTime.aspx.vb">
+      <DependentUpon>PeriodTime.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="AgreementNew.aspx.designer.vb">
       <DependentUpon>AgreementNew.aspx</DependentUpon>
     </Compile>
@@ -418,7 +427,6 @@
     <Compile Include="Controller\AssessmentController.vb" />
     <Compile Include="Controller\BaseClass.vb" />
     <Compile Include="Controller\CardController.vb" />
-    <Compile Include="Controller\CashController.vb" />
     <Compile Include="Controller\clsConfigData.vb" />
     <Compile Include="Controller\CompanyController.vb" />
     <Compile Include="Controller\CostBookController.vb" />
@@ -434,6 +442,7 @@
     <Compile Include="Controller\modGlobals.vb" />
     <Compile Include="Controller\NewsController.vb" />
     <Compile Include="Controller\OrganizationController.vb" />
+    <Compile Include="Controller\PeriodController.vb" />
     <Compile Include="Controller\PharmacistController.vb" />
     <Compile Include="Controller\PriceController.vb" />
     <Compile Include="Controller\ProvinceController.vb" />

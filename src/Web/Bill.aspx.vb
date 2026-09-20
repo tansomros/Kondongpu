@@ -6,6 +6,7 @@ Public Class Bill
     Public dtBill As New DataTable
     Dim ctlM As New MasterController
     Dim ctlCus As New CustomerController
+
     Dim dt As New DataTable
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         If IsNothing(Request.Cookies("KDP")) Then
@@ -15,6 +16,13 @@ Public Class Bill
             'txtStartDate.Text = DateAdd(DateInterval.Year, -1, Today.Date).ToString("dd/MM/yyyy")
             txtStartDate.Text = Today.Date.AddDays(-180).ToString("dd/MM/yyyy") '  "01/01/" & Today.Year + 542
             txtEndDate.Text = Today.Date.ToString("dd/MM/yyyy")
+            Dim ctlP As New PeriodController
+            dt = ctlP.PeriodTime_GetByYear(StrNull2Zero(Request.Cookies("CANEYEAR").Value))
+            If dt.Rows.Count > 0 Then
+                txtStartDate.Text = Convert.ToDateTime(dt.Rows(0)("StartDate")).ToString("dd/MM/yyyy")
+                txtEndDate.Text = Convert.ToDateTime(dt.Rows(0)("EndDate")).ToString("dd/MM/yyyy")
+            End If
+
             LoadCompany()
             LoadCustomer()
             LoadBillList()

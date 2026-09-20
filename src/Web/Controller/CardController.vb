@@ -11,7 +11,10 @@ Public Class CardController
         ds = SqlHelper.ExecuteDataset(ConnectionString, GetFullyQualifiedName("Card_GetByCustomer"), CustomerUID)
         Return ds.Tables(0)
     End Function
-
+    Public Function Card_GetAgreementByCustomer(ByVal CustomerUID As Integer, AgreementType As String) As DataTable
+        ds = SqlHelper.ExecuteDataset(ConnectionString, GetFullyQualifiedName("Card_GetAgreementByCustomer"), CustomerUID, AgreementType)
+        Return ds.Tables(0)
+    End Function
     Public Function Card_GetByUID(ByVal pKey As String) As DataTable
         ds = SqlHelper.ExecuteDataset(ConnectionString, GetFullyQualifiedName("Card_GetByUID"), pKey)
         Return ds.Tables(0)
@@ -269,6 +272,22 @@ Public Class CardController
 
         Return SqlHelper.ExecuteNonQuery(ConnectionString, GetFullyQualifiedName("Payin_Add"), Code, ACCNO, CardType, PayType, PayDate, Amount, Card_Desc, SlipPath, BankAccount, Descriptions, Remark, CUser)
 
+    End Function
+    Public Function BillLoanPayment_Sync(ByVal BillNumber As String,
+                                         ByVal CustomerUID As Integer,
+                                         ByVal AccountId As Integer,
+                                         ByVal Amount As Decimal,
+                                         ByVal PayDate As String,
+                                         ByVal CUser As Integer) As Boolean
+        SqlHelper.ExecuteNonQuery(ConnectionString,
+                                  GetFullyQualifiedName("BillLoanPayment_Sync"),
+                                  BillNumber,
+                                  CustomerUID,
+                                  AccountId,
+                                  Amount,
+                                  PayDate,
+                                  CUser)
+        Return True
     End Function
     Public Function Payin_UpdateSlipPath(Code As String, sName As String) As Integer
         Return SqlHelper.ExecuteNonQuery(ConnectionString, GetFullyQualifiedName("Payin_UpdateSlipPath"), Code, sName)

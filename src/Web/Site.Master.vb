@@ -4,24 +4,44 @@ Imports Newtonsoft.Json
 Public Class Site
     Inherits System.Web.UI.MasterPage
     Dim dt As New DataTable
+    Protected CurrentRoleId As Integer
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
 
         If IsNothing(Request.Cookies("KDP")) Then
-            Response.Redirect("Default.aspx")
+            RedirectToLogin()
+            Return
         End If
 
+        Dim userId As String = GetLoginUserId()
+        If String.IsNullOrWhiteSpace(userId) Then
+            RedirectToLogin()
+            Return
+        End If
+
+        CurrentRoleId = EnsureRoleId(userId)
+        If CurrentRoleId <= 0 Then
+            RedirectToLogin()
+            Return
+        End If
+
+        Dim caneYear As String = EnsureConfigurationCookie("CANEYEAR", CFG_CANEYEAR)
+        EnsureConfigurationCookie("LOANYEAR", CFG_LOANYEAR)
 
         If Not IsPostBack Then
-            lblYear.Text = Request.Cookies("CANEYEAR").Value
-            LoadUserDetail()
+            lblYear.Text = caneYear
+            LoadUserDetail(userId)
             'LoadUserRole()
         End If
         LoadCalendarData()
     End Sub
 
-    Private Sub LoadUserDetail()
+    Private Sub LoadUserDetail(userId As String)
         Dim ctlU As New UserController
-        dt = ctlU.User_GetByUserID(Request.Cookies("userid").Value)
+        dt = ctlU.User_GetByUserID(userId)
+        If dt Is Nothing Then
+            dt = New DataTable()
+        End If
+
         If dt.Rows.Count > 0 Then
             lblUserName1.Text = String.Concat(dt.Rows(0)("DisplayName"))
             lblUsername2.Text = String.Concat(dt.Rows(0)("DisplayName"))
@@ -54,6 +74,78 @@ Public Class Site
 
         End If
         dt = Nothing
+    End Sub
+
+    Private Function GetLoginUserId() As String
+        Dim userCookie As HttpCookie = Request.Cookies("UserID")
+        If userCookie IsNot Nothing AndAlso Not String.IsNullOrWhiteSpace(userCookie.Value) Then
+            Return userCookie.Value
+        End If
+
+        Dim loginCookie As HttpCookie = Request.Cookies("KDP")
+        If loginCookie IsNot Nothing Then
+            Return String.Concat(loginCookie("UserID"))
+        End If
+
+        Return String.Empty
+    End Function
+
+    Private Function EnsureRoleId(userId As String) As Integer
+        Dim roleCookie As HttpCookie = Request.Cookies("ROLE_ID")
+        If roleCookie IsNot Nothing AndAlso IsNumeric(roleCookie.Value) Then
+            Return StrNull2Zero(roleCookie.Value)
+        End If
+
+        Dim loginCookie As HttpCookie = Request.Cookies("KDP")
+        If loginCookie IsNot Nothing AndAlso IsNumeric(loginCookie("RoleID")) Then
+            Return StrNull2Zero(loginCookie("RoleID"))
+        End If
+
+        Dim ctlU As New UserController()
+        Dim userData As DataTable = ctlU.User_GetByUserID(StrNull2Zero(userId))
+        If userData Is Nothing OrElse userData.Rows.Count = 0 Then
+            Return -1
+        End If
+
+        Dim roleId As Integer = DBNull2Zero(userData.Rows(0)("RoleID"))
+        If roleId <= 0 Then
+            Return -1
+        End If
+
+        SetLoginCookie("ROLE_ID", roleId.ToString())
+        Return roleId
+    End Function
+
+    Private Function EnsureConfigurationCookie(cookieName As String, configCode As String) As String
+        Dim currentCookie As HttpCookie = Request.Cookies(cookieName)
+        If currentCookie IsNot Nothing AndAlso Not String.IsNullOrWhiteSpace(currentCookie.Value) Then
+            Return currentCookie.Value
+        End If
+
+        Dim ctlCfg As New SystemConfigController()
+        Dim configValue As String = ctlCfg.SystemConfig_GetByCode(configCode)
+        If String.IsNullOrWhiteSpace(configValue) Then
+            Throw New ApplicationException("ไม่พบการตั้งค่า " & configCode & " ใน SystemConfig")
+        End If
+
+        SetLoginCookie(cookieName, configValue)
+
+        Return configValue
+    End Function
+
+    Private Sub SetLoginCookie(cookieName As String, value As String)
+        Dim newCookie As New HttpCookie(cookieName, value)
+        newCookie.HttpOnly = True
+        newCookie.Secure = Request.IsSecureConnection
+        newCookie.SameSite = SameSiteMode.Lax
+        newCookie.Path = If(String.IsNullOrEmpty(Request.ApplicationPath), "/", Request.ApplicationPath)
+        newCookie.Expires = DateTime.Now.AddMinutes(60)
+        Response.Cookies.Set(newCookie)
+    End Sub
+
+    Private Sub RedirectToLogin()
+        Response.Redirect("Default.aspx", False)
+        Context.ApplicationInstance.CompleteRequest()
     End Sub
 
 

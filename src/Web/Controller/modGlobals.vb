@@ -85,7 +85,10 @@ Public Module modGlobal
     Public Const ACTION_REJECT As String = "5" 'ไม่อนุมัติ ส่งกลับให้ประเมินใหม่
 
     Public Const CFG_CANEYEAR As String = "CANEYEAR" ' 
-    Public Const CFG_LOANYEAR As String = "CANEYEAR" '  
+    Public Const CFG_LOANYEAR As String = "LOANYEAR" '  
+
+    Public Const ACC_LOAN As Integer = 4 'หักหนี้เงินกู้
+    Public Const ACC_CAR As Integer = 5 'หักค่าเช่า-ซื้อรถ
 
 
 #Region "Running Code"

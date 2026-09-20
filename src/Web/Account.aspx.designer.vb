@@ -32,13 +32,13 @@ Partial Public Class Account
     Protected WithEvents grdData As Global.System.Web.UI.WebControls.GridView
 
     '''<summary>
-    '''txtUID control.
+    '''txtAccountId control.
     '''</summary>
     '''<remarks>
     '''Auto-generated field.
     '''To modify move field declaration from designer file to code-behind file.
     '''</remarks>
-    Protected WithEvents txtUID As Global.System.Web.UI.WebControls.TextBox
+    Protected WithEvents txtAccountId As Global.System.Web.UI.WebControls.TextBox
 
     '''<summary>
     '''txtName control.

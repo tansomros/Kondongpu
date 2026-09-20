@@ -1,4 +1,5 @@
 Imports System.Drawing
+Imports System.Data.SqlClient
 Imports System.IO
 Imports System.Net
 Imports System.Net.Mail
@@ -18,7 +19,6 @@ Public Class BillDetail
     Dim ctlM As New MasterController
     Dim ctlC As New CustomerController
     Dim ctlS As New BillController
-    Dim objDB As New BaseClass
     Dim RowItemIndex As Integer = 0
     Private Property dtBill As DataTable
         Get
@@ -63,7 +63,7 @@ Public Class BillDetail
                 .Columns.Add("BillReference")
                 .Columns.Add("Remark")
                 .Columns.Add("UID")
-                .Columns.Add("ACCID")
+                .Columns.Add("AccountId")
                 .Columns.Add("GasPrice")
                 .Columns.Add("NetBalance")
                 .Columns.Add("SEQUID")
@@ -176,7 +176,7 @@ Public Class BillDetail
             With ddlAccount
                 .DataSource = dt
                 .DataTextField = "AccountName"
-                .DataValueField = "UID"
+                .DataValueField = "AccountId"
                 .DataBind()
             End With
         End If
@@ -234,7 +234,7 @@ Public Class BillDetail
      , sBillFlag As String _
      , sBillReference As String _
      , sUID As Integer _
-     , sACCID As Integer)
+     , sAccountId As Integer)
 
         If sBillFlag = "R" Then
             If StrNull2Zero(txtUnitPrice.Text) = 0 Then
@@ -243,9 +243,9 @@ Public Class BillDetail
             End If
         End If
 
-        sBillDate = ConvertStrDate2DBString(sBillDate)
-        Dim iSendDate As String = ConvertStrDate2DBString(sSendDate)
-        sSendDate = ConvertStrDate2ShotDateTH(sSendDate)
+        sBillDate = ConvertStrDate2DBDate(sBillDate)
+        Dim iSendDate As Integer = StrNull2Zero(ConvertStrDate2DBString(sSendDate))
+        sSendDate = ConvertStrDate2DBDate(sSendDate)
 
         If sBillFlag = "R" Then
 
@@ -296,7 +296,7 @@ Public Class BillDetail
             dr("BillReference") = sBillReference
             dr("Remark") = sRemark
             dr("UID") = 0
-            dr("ACCID") = sACCID
+            dr("AccountId") = sAccountId
             dr("GasPrice") = sGasPrice
             dr("NetBalance") = sNetBalance.ToString("#,###.##")
             dr("SEQUID") = iRow
@@ -325,7 +325,7 @@ Public Class BillDetail
                         .Item("BillReference") = sBillReference
                         .Item("Remark") = sRemark
                         .Item("UID") = sUID
-                        .Item("ACCID") = sACCID
+                        .Item("AccountId") = sAccountId
                         .Item("GasPrice") = sGasPrice
                         .Item("NetBalance") = sNetBalance
                         .Item("iSendDate") = iSendDate
@@ -387,18 +387,38 @@ Public Class BillDetail
             Exit Sub
         End If
 
-        If lblBillNumber.Text = "Auto ID" Then
-            lblBillNumber.Text = objDB.RunningNumber_New("K", StrNull2Zero(Request.Cookies("CANEYEAR").Value))
-            hdBillUID.Value = "0"
-        End If
+        Dim isNewBill As Boolean = (lblBillNumber.Text = "Auto ID")
 
-        CreateBill()
-        InsertBillDetail()
+        Try
+            Dim billDateForDatabase As DateTime = DateTime.ParseExact(
+                ConvertStrDate2DBDate(txtBillDate.Text),
+                "yyyy-MM-dd",
+                System.Globalization.CultureInfo.InvariantCulture,
+                System.Globalization.DateTimeStyles.None)
 
-        If hdBillUID.Value = "0" Then
-            ctlC.RunningNumber_Update("K", StrNull2Zero(Request.Cookies("CANEYEAR").Value))
+            lblBillNumber.Text = ctlS.Bill_SaveComplete(
+                StrNull2Zero(Request.Cookies("CANEYEAR").Value),
+                If(isNewBill, String.Empty, lblBillNumber.Text),
+                isNewBill,
+                billDateForDatabase,
+                StrNull2Zero(ddlCompany.SelectedValue),
+                StrNull2Zero(ddlCustomer.SelectedValue),
+                CDec(StrNull2Double(lblTotalWeight.Text)),
+                CDec(StrNull2Double(lblTotalNetPrice.Text)),
+                CDec(StrNull2Double(lblTotalDeduct.Text)),
+                CDec(StrNull2Double(lblBalance.Text)),
+                txtRemark.Text,
+                StrNull2Zero(Request.Cookies("UserID").Value),
+                StrNull2Zero(ConvertStrDate2DBString(txtBillDate.Text)),
+                dtBill)
             hdBillUID.Value = "1"
-        End If
+        Catch ex As SqlException
+            ShowSaveError(ex.Message)
+            Exit Sub
+        Catch ex As Exception
+            ShowSaveError(ex.Message)
+            Exit Sub
+        End Try
 
         ScriptManager.RegisterStartupScript(Me.Page, Me.GetType(), "MessageAlert", "openModalSuccess(this,'Success','บันทึกเรียบร้อย');", True)
 
@@ -406,50 +426,14 @@ Public Class BillDetail
         cmdDelete.Visible = True
 
     End Sub
-    Private Sub CreateBill()
-
-        ctlS.Bill_Save(StrNull2Zero(Request.Cookies("CANEYEAR").Value), lblBillNumber.Text _
-                       , ConvertStrDate2DBDate(txtBillDate.Text) _
-                       , StrNull2Zero(ddlCompany.SelectedValue) _
-                       , StrNull2Zero(ddlCustomer.SelectedValue) _
-                       , CDbl(lblTotalWeight.Text) _
-                       , CDbl(lblTotalNetPrice.Text) _
-                       , CDbl(lblTotalDeduct.Text) _
-                       , CDbl(lblBalance.Text) _
-                       , txtRemark.Text _
-                       , StrNull2Zero(Request.Cookies("UserID").Value), ConvertStrDate2DBString(txtBillDate.Text))
+    Private Sub ShowSaveError(message As String)
+        Dim safeMessage As String = HttpUtility.JavaScriptStringEncode(message)
+        ScriptManager.RegisterStartupScript(Me.Page, Me.GetType(), "MessageAlert",
+                                            "openModalWarningInfo(this,'ไม่สามารถบันทึกข้อมูลได้','" & safeMessage & "');", True)
     End Sub
-    Private Sub InsertBillDetail()
-        Dim i As Integer
 
-        ctlS.BillDetail_DeleteByBillNumber(lblBillNumber.Text)
 
-        For i = 0 To dtBill.Rows.Count - 1
 
-            With dtBill.Rows(i)
-
-                If .RowState <> DataRowState.Deleted Then
-                    ctlS.BillDetail_Add(lblBillNumber.Text _
-                                  , DBNull2Str(.Item("BillReference")) _
-                                  , .Item("CarRegisNumber") _
-                                  , DBNull2Zero(.Item("CaneTypeUID")) _
-                                  , DBNull2Dbl(.Item("Weight")) _
-                                  , DBNull2Dbl(.Item("UnitPrice")) _
-                                  , DBNull2Dbl(.Item("NetPrice")) _
-                                   , DBNull2Dbl(.Item("GasPrice")) _
-                                    , DBNull2Dbl(.Item("NetBalance")) _
-                                  , DBNull2Str(.Item("BillFlag")) _
-                                  , .Item("Remark") _
-                                  , "A" _
-                                  , Request.Cookies("UserID").Value _
-                                  , DBNull2Zero(.Item("ACCID")) _
-                                  , ConvertStrDate2DBDate(.Item("SendDate")) _
-                                  , DBNull2Zero(.Item("iSendDate")))
-                End If
-            End With
-        Next
-
-    End Sub
     Private Sub CalPrice()
         Dim i As Integer = 0
         Dim sumWeight As Double = 0
@@ -514,17 +498,22 @@ Public Class BillDetail
 
     End Sub
     Private Sub cmdConfirmCancel_Click(sender As Object, e As EventArgs) Handles cmdConfirmCancel.Click
-        'ctlC.Payin_Delete(StrNull2Zero(hdPayUID.Value), txtCancelRemark.Text, Request.Cookies("UserID").Value)
-        'Dim dtPy As New DataTable
+        Try
+            ctlS.Bill_CancelComplete(lblBillNumber.Text,
+                                     txtCancelRemark.Text,
+                                     StrNull2Zero(Request.Cookies("UserID").Value))
+        Catch ex As SqlException
+            ShowSaveError(ex.Message)
+            Exit Sub
+        Catch ex As Exception
+            ShowSaveError(ex.Message)
+            Exit Sub
+        End Try
 
-        'dtPy = ctlC.CardDetailPayin_GetByPayUID(StrNull2Zero(hdPayUID.Value))
-        'If dtPy.Rows.Count > 0 Then
-        '    For i = 0 To dtPy.Rows.Count - 1
-        '        ctlC.CardDetail_CancelPay(dtPy.Rows(i)("CardDetailUID"), dtPy.Rows(i)("Amount"))
-        '    Next
-        'End If
-        'ScriptManager.RegisterStartupScript(Me.Page, Me.GetType(), "MessageAlert", "openModalSuccess(this,'Success','ลบ/ยกเลิก รายการขำระเงินเรียบร้อย');", True)
-        'Response.Redirect("ResultPage.aspx?p=request&t=cancel")
+        cmdSave.Visible = False
+        cmdDelete.Visible = False
+        ScriptManager.RegisterStartupScript(Me.Page, Me.GetType(), "MessageAlert",
+                                            "openModalSuccess(this,'Success','ยกเลิกรายการเรียบร้อย');", True)
     End Sub
 
     Private Sub cmdClear_Click(sender As Object, e As EventArgs) Handles cmdClear.Click
@@ -548,9 +537,6 @@ Public Class BillDetail
         hdDUID.Value = "0"
     End Sub
 
-    Private Sub ddlCustomer_SelectedIndexChanged(sender As Object, e As EventArgs) Handles ddlCustomer.SelectedIndexChanged
-        LoadCarToDDL()
-    End Sub
 
     Private Sub ddlCane_SelectedIndexChanged(sender As Object, e As EventArgs) Handles ddlCane.SelectedIndexChanged
         LoadUnitPrice()
@@ -676,7 +662,7 @@ Public Class BillDetail
     '    For i = 0 To dtBill.Rows.Count - 1
     '        If StrNull2Zero(dtBill.Rows(i)("SEQUID")) = iSeq And dtBill.Rows(i)("BillFlag").ToString() = "D" Then
     '            With dtBill.Rows(i)
-    '                ddlAccount.SelectedValue = .Item("ACCID").ToString()
+    '                ddlAccount.SelectedValue = .Item("AccountId").ToString()
     '                txtDeductRef.Text = .Item("BillReference").ToString()
     '                txtDeductAmount.Text = .Item("NetPrice").ToString()
     '            End With

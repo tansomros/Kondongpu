@@ -90,7 +90,7 @@
                                         <div class="form-group">
                                             <label>ลูกค้า</label>
                                             <asp:DropDownList ID="ddlCustomer" runat="server"
-                                                CssClass="form-control select2" AutoPostBack="True"></asp:DropDownList>
+                                                CssClass="form-control select2"></asp:DropDownList>
                                         </div>
                                     </div>
 
@@ -306,7 +306,7 @@
                                         <div class="form-group">
                                             <label>รายการ</label>
                                             <asp:DropDownList ID="ddlAccount" runat="server"
-                                                CssClass="form-control select2" AutoPostBack="True"></asp:DropDownList>
+                                                CssClass="form-control select2"></asp:DropDownList>
                                         </div>
                                     </div>   
                                     <div class="col-lg-6 col-md-3 col-xl-3">
@@ -345,7 +345,7 @@
                                             Font-Bold="False" AllowPaging="True">
                                             <RowStyle BackColor="#F7F7F7" />
                                             <columns>
-                                                <asp:BoundField DataField="ACCID" HeaderText="รหัสบัญชี">
+                                                <asp:BoundField DataField="AccountId" HeaderText="รหัสบัญชี">
                                                     <ItemStyle HorizontalAlign="Center" Width="30px" />
                                                 </asp:BoundField>
                                                 <asp:BoundField DataField="Remark" HeaderText="รายการ">

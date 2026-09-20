@@ -36,7 +36,10 @@ Public Class Home
 
         If Not IsPostBack Then
             grdEvent.PageIndex = 0
-            dtFm = ctlD.Download_Get
+            Dim downloadData As DataTable = ctlD.Download_Get
+            If downloadData IsNot Nothing Then
+                dtFm = downloadData
+            End If
             'LoadEventList()
 
             'LoadLocationData()

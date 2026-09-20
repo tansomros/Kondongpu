@@ -31,24 +31,24 @@ Public Class CashController
     Public Function GetCash_BySearch(ByVal LskBrk As String, ByVal pCond As String) As DataSet
         Return SqlHelper.ExecuteDataset(ConnectionString, GetFullyQualifiedName("Cash_Search"), LskBrk, pCond)
     End Function
-     
 
-    Public Function Cash_Add(CashDate As String, ACCID As String, Descrp As String, DR As Double, CR As Double, ACC_Balance As Double, LASTUPDATE As String, SEQNO As Integer, CreateDate As String, CreateBy As String) As Integer
-        Return SqlHelper.ExecuteNonQuery(ConnectionString, GetFullyQualifiedName("Cash_Add"), CashDate, ACCID, Descrp, DR, CR, ACC_Balance, LASTUPDATE, SEQNO, CreateDate, CreateBy)
+
+    Public Function Cash_Add(CashDate As String, AccountId As String, Descrp As String, DR As Double, CR As Double, ACC_Balance As Double, LASTUPDATE As String, SEQNO As Integer, CreateDate As String, CreateBy As String) As Integer
+        Return SqlHelper.ExecuteNonQuery(ConnectionString, GetFullyQualifiedName("Cash_Add"), CashDate, AccountId, Descrp, DR, CR, ACC_Balance, LASTUPDATE, SEQNO, CreateDate, CreateBy)
     End Function
 
     Public Function Cash_Delete(CashDate As String) As Integer
         Return SqlHelper.ExecuteNonQuery(ConnectionString, GetFullyQualifiedName("Cash_Delete"), CashDate)
     End Function
 
-    Public Function CashNote_GetByACCNO(ACCID As String, sdate As String) As DataTable
-        ds = SqlHelper.ExecuteDataset(ConnectionString, GetFullyQualifiedName("CashNote_GetByACCNO"), ACCID, sdate)
+    Public Function CashNote_GetByACCNO(AccountId As String, sdate As String) As DataTable
+        ds = SqlHelper.ExecuteDataset(ConnectionString, GetFullyQualifiedName("CashNote_GetByACCNO"), AccountId, sdate)
 
         Return ds.Tables(0)
     End Function
 
-    Public Function CashNote_Add(NoteDate As String, ACCID As String, Descrp As String, ACC_Balance As Double, LASTUPDATE As String) As Integer
-        Return SqlHelper.ExecuteNonQuery(ConnectionString, GetFullyQualifiedName("CashNote_Add"), NoteDate, ACCID, Descrp, ACC_Balance, LASTUPDATE)
+    Public Function CashNote_Add(NoteDate As String, AccountId As String, Descrp As String, ACC_Balance As Double, LASTUPDATE As String) As Integer
+        Return SqlHelper.ExecuteNonQuery(ConnectionString, GetFullyQualifiedName("CashNote_Add"), NoteDate, AccountId, Descrp, ACC_Balance, LASTUPDATE)
     End Function
     Public Function CashNote_Delete(NoteDate As String) As Integer
         Return SqlHelper.ExecuteNonQuery(ConnectionString, GetFullyQualifiedName("CashNote_Delete"), NoteDate)

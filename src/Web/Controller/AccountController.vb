@@ -9,19 +9,19 @@ Public Class AccountController
         Return ds.Tables(0)
     End Function
 
-    Public Function Account_GetByID(pUID As Integer) As DataTable
-        ds = SqlHelper.ExecuteDataset(ConnectionString, GetFullyQualifiedName("Account_GetByID"), pUID)
+    Public Function Account_GetByID(AccountId As Integer) As DataTable
+        ds = SqlHelper.ExecuteDataset(ConnectionString, GetFullyQualifiedName("Account_GetByID"), AccountId)
         Return ds.Tables(0)
     End Function
 
-    Public Function Account_Save(ByVal AccountCode As String, ByVal Name As String, ByVal Remark As String) As Integer
+    Public Function Account_Save(ByVal AccountId As Integer, ByVal Name As String, ByVal Remark As String) As Integer
 
-        Return SqlHelper.ExecuteNonQuery(ConnectionString, GetFullyQualifiedName("Account_Save"), AccountCode, Name, Remark)
+        Return SqlHelper.ExecuteNonQuery(ConnectionString, GetFullyQualifiedName("Account_Save"), AccountId, Name, Remark)
 
     End Function
 
-    Public Function Account_Delete(ByVal AccountUID As Integer) As Integer
-        Return SqlHelper.ExecuteNonQuery(ConnectionString, GetFullyQualifiedName("Account_Delete"), AccountUID)
+    Public Function Account_Delete(ByVal AccountId As Integer) As Integer
+        Return SqlHelper.ExecuteNonQuery(ConnectionString, GetFullyQualifiedName("Account_Delete"), AccountId)
     End Function
 
     Public Function Account_GetName(pID As String) As String
