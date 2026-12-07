@@ -181,7 +181,7 @@ Public Class BillController
                                      DBNull2Str(item("BillFlag")),
                                      DBNull2Str(item("Remark")),
                                      DBNull2Zero(item("AccountId")),
-                                     ConvertStrDate2DBDate(DBNull2Str(item("SendDate"))),
+                                     NormalizeDetailSendDate(DBNull2Str(item("SendDate"))),
                                      DBNull2Zero(item("iSendDate")))
             End If
         Next
@@ -190,6 +190,22 @@ Public Class BillController
             exportTable.WriteXml(writer, XmlWriteMode.IgnoreSchema)
             Return writer.ToString()
         End Using
+    End Function
+
+    ''' <summary>SendDate in session may already be yyyy-MM-dd from AddPayment2Grid; only convert display dates (dd/mm/yyyy).</summary>
+    Private Shared Function NormalizeDetailSendDate(ByVal dateValue As String) As String
+        Dim raw As String = dateValue.Trim()
+        If raw = "" Then
+            Return ""
+        End If
+
+        Dim isoDate As DateTime
+        If DateTime.TryParseExact(raw, "yyyy-MM-dd", Globalization.CultureInfo.InvariantCulture,
+                                  Globalization.DateTimeStyles.None, isoDate) Then
+            Return raw.Substring(0, Math.Min(10, raw.Length))
+        End If
+
+        Return ConvertStrDate2DBDate(raw)
     End Function
 
 

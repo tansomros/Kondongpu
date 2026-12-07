@@ -85,15 +85,15 @@ Partial Public Class rxBillReport
         Me.XrLabel38 = New DevExpress.XtraReports.UI.XRLabel()
         Me.XrLabel39 = New DevExpress.XtraReports.UI.XRLabel()
         Me.ReportFooter = New DevExpress.XtraReports.UI.ReportFooterBand()
-        Me.XrLabel40 = New DevExpress.XtraReports.UI.XRLabel()
-        Me.XrLabel41 = New DevExpress.XtraReports.UI.XRLabel()
-        Me.XrLabel42 = New DevExpress.XtraReports.UI.XRLabel()
         Me.XrLabel43 = New DevExpress.XtraReports.UI.XRLabel()
         Me.XrLabel44 = New DevExpress.XtraReports.UI.XRLabel()
         Me.XrLabel45 = New DevExpress.XtraReports.UI.XRLabel()
+        Me.XrLabel42 = New DevExpress.XtraReports.UI.XRLabel()
+        Me.XrLabel41 = New DevExpress.XtraReports.UI.XRLabel()
+        Me.XrLabel40 = New DevExpress.XtraReports.UI.XRLabel()
         Me.PageFooter = New DevExpress.XtraReports.UI.PageFooterBand()
-        Me.XrLabel46 = New DevExpress.XtraReports.UI.XRLabel()
         Me.XrPageInfo1 = New DevExpress.XtraReports.UI.XRPageInfo()
+        Me.XrLabel46 = New DevExpress.XtraReports.UI.XRLabel()
         CType(Me, System.ComponentModel.ISupportInitialize).BeginInit()
         '
         'TopMargin
@@ -732,45 +732,6 @@ Partial Public Class rxBillReport
         Me.ReportFooter.HeightF = 178.1667!
         Me.ReportFooter.Name = "ReportFooter"
         '
-        'XrLabel40
-        '
-        Me.XrLabel40.Font = New DevExpress.Drawing.DXFont("Sarabun Thin", 10.0!)
-        Me.XrLabel40.LocationFloat = New DevExpress.Utils.PointFloat(10.00001!, 112.7501!)
-        Me.XrLabel40.Multiline = True
-        Me.XrLabel40.Name = "XrLabel40"
-        Me.XrLabel40.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel40.SizeF = New System.Drawing.SizeF(268.75!, 21.00001!)
-        Me.XrLabel40.StylePriority.UseFont = False
-        Me.XrLabel40.StylePriority.UseTextAlignment = False
-        Me.XrLabel40.Text = "....................................................................."
-        Me.XrLabel40.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter
-        '
-        'XrLabel41
-        '
-        Me.XrLabel41.Font = New DevExpress.Drawing.DXFont("Sarabun", 10.0!)
-        Me.XrLabel41.LocationFloat = New DevExpress.Utils.PointFloat(8.776219!, 154.7501!)
-        Me.XrLabel41.Multiline = True
-        Me.XrLabel41.Name = "XrLabel41"
-        Me.XrLabel41.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel41.SizeF = New System.Drawing.SizeF(268.75!, 21.00001!)
-        Me.XrLabel41.StylePriority.UseFont = False
-        Me.XrLabel41.StylePriority.UseTextAlignment = False
-        Me.XrLabel41.Text = "ผู้ออกใบเสร็จ"
-        Me.XrLabel41.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter
-        '
-        'XrLabel42
-        '
-        Me.XrLabel42.ExpressionBindings.AddRange(New DevExpress.XtraReports.UI.ExpressionBinding() {New DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "([UserName])")})
-        Me.XrLabel42.Font = New DevExpress.Drawing.DXFont("Sarabun Thin", 10.0!)
-        Me.XrLabel42.LocationFloat = New DevExpress.Utils.PointFloat(10.00001!, 133.7501!)
-        Me.XrLabel42.Multiline = True
-        Me.XrLabel42.Name = "XrLabel42"
-        Me.XrLabel42.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
-        Me.XrLabel42.SizeF = New System.Drawing.SizeF(268.75!, 21.00001!)
-        Me.XrLabel42.StylePriority.UseFont = False
-        Me.XrLabel42.StylePriority.UseTextAlignment = False
-        Me.XrLabel42.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter
-        '
         'XrLabel43
         '
         Me.XrLabel43.Font = New DevExpress.Drawing.DXFont("Sarabun Thin", 10.0!)
@@ -810,11 +771,62 @@ Partial Public Class rxBillReport
         Me.XrLabel45.StylePriority.UseTextAlignment = False
         Me.XrLabel45.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter
         '
+        'XrLabel42
+        '
+        Me.XrLabel42.ExpressionBindings.AddRange(New DevExpress.XtraReports.UI.ExpressionBinding() {New DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "([UserName])")})
+        Me.XrLabel42.Font = New DevExpress.Drawing.DXFont("Sarabun Thin", 10.0!)
+        Me.XrLabel42.LocationFloat = New DevExpress.Utils.PointFloat(10.00001!, 133.7501!)
+        Me.XrLabel42.Multiline = True
+        Me.XrLabel42.Name = "XrLabel42"
+        Me.XrLabel42.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
+        Me.XrLabel42.SizeF = New System.Drawing.SizeF(268.75!, 21.00001!)
+        Me.XrLabel42.StylePriority.UseFont = False
+        Me.XrLabel42.StylePriority.UseTextAlignment = False
+        Me.XrLabel42.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter
+        '
+        'XrLabel41
+        '
+        Me.XrLabel41.Font = New DevExpress.Drawing.DXFont("Sarabun", 10.0!)
+        Me.XrLabel41.LocationFloat = New DevExpress.Utils.PointFloat(8.776219!, 154.7501!)
+        Me.XrLabel41.Multiline = True
+        Me.XrLabel41.Name = "XrLabel41"
+        Me.XrLabel41.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
+        Me.XrLabel41.SizeF = New System.Drawing.SizeF(268.75!, 21.00001!)
+        Me.XrLabel41.StylePriority.UseFont = False
+        Me.XrLabel41.StylePriority.UseTextAlignment = False
+        Me.XrLabel41.Text = "ผู้ออกใบเสร็จ"
+        Me.XrLabel41.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter
+        '
+        'XrLabel40
+        '
+        Me.XrLabel40.Font = New DevExpress.Drawing.DXFont("Sarabun Thin", 10.0!)
+        Me.XrLabel40.LocationFloat = New DevExpress.Utils.PointFloat(10.00001!, 112.7501!)
+        Me.XrLabel40.Multiline = True
+        Me.XrLabel40.Name = "XrLabel40"
+        Me.XrLabel40.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
+        Me.XrLabel40.SizeF = New System.Drawing.SizeF(268.75!, 21.00001!)
+        Me.XrLabel40.StylePriority.UseFont = False
+        Me.XrLabel40.StylePriority.UseTextAlignment = False
+        Me.XrLabel40.Text = "....................................................................."
+        Me.XrLabel40.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter
+        '
         'PageFooter
         '
         Me.PageFooter.Controls.AddRange(New DevExpress.XtraReports.UI.XRControl() {Me.XrPageInfo1, Me.XrLabel46})
         Me.PageFooter.HeightF = 21.00002!
         Me.PageFooter.Name = "PageFooter"
+        '
+        'XrPageInfo1
+        '
+        Me.XrPageInfo1.Font = New DevExpress.Drawing.DXFont("Sarabun", 8.0!)
+        Me.XrPageInfo1.LocationFloat = New DevExpress.Utils.PointFloat(326.9011!, 0!)
+        Me.XrPageInfo1.Name = "XrPageInfo1"
+        Me.XrPageInfo1.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100.0!)
+        Me.XrPageInfo1.SizeF = New System.Drawing.SizeF(100.0!, 21.00002!)
+        Me.XrPageInfo1.StylePriority.UseFont = False
+        Me.XrPageInfo1.StylePriority.UseTextAlignment = False
+        Me.XrPageInfo1.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter
+        Me.XrPageInfo1.TextFormatString = "หน้า {0} / {1}"
         '
         'XrLabel46
         '
@@ -828,18 +840,6 @@ Partial Public Class rxBillReport
         Me.XrLabel46.StylePriority.UseFont = False
         Me.XrLabel46.StylePriority.UseTextAlignment = False
         Me.XrLabel46.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopRight
-        '
-        'XrPageInfo1
-        '
-        Me.XrPageInfo1.Font = New DevExpress.Drawing.DXFont("Sarabun", 8.0!)
-        Me.XrPageInfo1.LocationFloat = New DevExpress.Utils.PointFloat(326.9011!, 0!)
-        Me.XrPageInfo1.Name = "XrPageInfo1"
-        Me.XrPageInfo1.Padding = New DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 96.0!)
-        Me.XrPageInfo1.SizeF = New System.Drawing.SizeF(100.0!, 21.00002!)
-        Me.XrPageInfo1.StylePriority.UseFont = False
-        Me.XrPageInfo1.StylePriority.UseTextAlignment = False
-        Me.XrPageInfo1.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter
-        Me.XrPageInfo1.TextFormatString = "หน้า {0} / {1}"
         '
         'rxBillReport
         '

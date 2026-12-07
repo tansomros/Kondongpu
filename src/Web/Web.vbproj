@@ -450,6 +450,7 @@
     <Compile Include="Controller\ReferenceValueController.vb" />
     <Compile Include="Controller\RegisterController.vb" />
     <Compile Include="Controller\ReportController.vb" />
+    <Compile Include="Controller\BillReportService.vb" />
     <Compile Include="Controller\ReportServerCredentials.vb" />
     <Compile Include="Controller\AgreementController.vb" />
     <Compile Include="Controller\RoleController.vb" />
@@ -526,12 +527,6 @@
       <DependentUpon>rxBillSummary.vb</DependentUpon>
     </Compile>
     <Compile Include="Reports\rxBillSummary.vb">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="Reports\xxBillReport.Designer.vb">
-      <DependentUpon>xxBillReport.vb</DependentUpon>
-    </Compile>
-    <Compile Include="Reports\xxBillReport.vb">
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\rxBillReport.Designer.vb">
@@ -708,9 +703,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\rxBillSummary.resx">
       <DependentUpon>rxBillSummary.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Reports\xxBillReport.resx">
-      <DependentUpon>xxBillReport.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\rxBillReport.resx">
       <DependentUpon>rxBillReport.vb</DependentUpon>

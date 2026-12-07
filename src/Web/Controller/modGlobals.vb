@@ -87,8 +87,8 @@ Public Module modGlobal
     Public Const CFG_CANEYEAR As String = "CANEYEAR" ' 
     Public Const CFG_LOANYEAR As String = "LOANYEAR" '  
 
-    Public Const ACC_LOAN As Integer = 4 'หักหนี้เงินกู้
-    Public Const ACC_CAR As Integer = 5 'หักค่าเช่า-ซื้อรถ
+    Public Const ACC_LOAN As Integer = 1 'หักหนี้เงินกู้
+    Public Const ACC_CAR As Integer = 2 'หักค่าเช่า-ซื้อรถ
 
 
 #Region "Running Code"

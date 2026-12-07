@@ -443,7 +443,7 @@ Public Class BillDetail
 
         For i = 0 To dtBill.Rows.Count - 1
             If dtBill.Rows(i).RowState <> DataRowState.Deleted Then
-                If dtBill.Rows(i)("BillFlag") = "R" Then
+                If BillFlagIs(dtBill.Rows(i), "R") Then
                     sumWeight = sumWeight + CDbl(dtBill.Rows(i)("Weight"))
                     sumR = sumR + CDbl(dtBill.Rows(i)("NetPrice"))
                 Else
@@ -548,11 +548,16 @@ Public Class BillDetail
     Private Function DuplicateBill() As Boolean
         If txtBillReference.Text.Trim() = "" Then Return False
 
-        'ตรวจสอบซ้ำในรายการที่คีย์ไปแล้ว (dtBill) เฉพาะ BillFlag="R"
-        Dim dupRows() As DataRow = dtBill.Select("BillReference='" & txtBillReference.Text.Trim().Replace("'", "''") & "' AND BillFlag='R'")
-        If dupRows.Length > 0 Then
-            Return True
-        End If
+        'ตรวจสอบซ้ำในรายการที่คีย์ไปแล้ว (dtBill) เฉพาะรายการรับอ้อย
+        Dim billRef As String = txtBillReference.Text.Trim()
+        For Each row As DataRow In dtBill.Rows
+            If row.RowState = DataRowState.Deleted Then
+                Continue For
+            End If
+            If BillFlagIs(row, "R") AndAlso DBNull2Str(row("BillReference")).Trim() = billRef Then
+                Return True
+            End If
+        Next
 
         'ตรวจสอบซ้ำในฐานข้อมูล
         If ctlS.BillDetail_ChkDupBillReceipt(StrNull2Zero(Request.Cookies("CANEYEAR").Value), txtBillReference.Text, ddlCompany.SelectedValue) Then
@@ -607,7 +612,7 @@ Public Class BillDetail
     Private Sub DeleteReceipt(seqNo As Integer)
         Dim iRowIndex As Integer = StrNull2Zero(seqNo)
         For i = 0 To dtBill.Rows.Count - 1
-            If (dtBill.Rows(i)("SEQUID") = iRowIndex) And (dtBill.Rows(i)("BillFlag") = "R") Then
+            If (dtBill.Rows(i)("SEQUID") = iRowIndex) And BillFlagIs(dtBill.Rows(i), "R") Then
                 dtBill.Rows(i).Delete()
                 dtBill.AcceptChanges()
                 Exit For
@@ -627,7 +632,7 @@ Public Class BillDetail
     Private Sub DeleteDeduct(seqNo As Integer)
         Dim iRowIndex As Integer = StrNull2Zero(seqNo)
         For i = 0 To dtBill.Rows.Count - 1
-            If (dtBill.Rows(i)("SEQUID") = iRowIndex) And (dtBill.Rows(i)("BillFlag") = "D") Then
+            If (dtBill.Rows(i)("SEQUID") = iRowIndex) And BillFlagIs(dtBill.Rows(i), "D") Then
                 dtBill.Rows(i).Delete()
                 dtBill.Rows(i).AcceptChanges()
                 Exit For
@@ -671,4 +676,8 @@ Public Class BillDetail
     '        End If
     '    Next
     'End Sub
+
+    Private Shared Function BillFlagIs(row As DataRow, billFlag As String) As Boolean
+        Return String.Equals(DBNull2Str(row("BillFlag")), billFlag, StringComparison.OrdinalIgnoreCase)
+    End Function
 End Class

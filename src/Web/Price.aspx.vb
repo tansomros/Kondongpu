@@ -5,15 +5,13 @@ Public Class Price
     Dim ctlPrc As New PriceController
     Public dtPrice As New DataTable
     Dim ctlM As New MasterController
+    Dim ctlPeriod As New PeriodController
     Dim dt As New DataTable
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         If IsNothing(Request.Cookies("KDP")) Then
             Response.Redirect("Default.aspx")
         End If
         If Not IsPostBack Then
-            'txtStartDate.Text = DateAdd(DateInterval.Year, -1, Today.Date).ToString("dd/MM/yyyy")
-            txtStartDate.Text = "01/01/" & Today.Year + 542
-            txtEndDate.Text = Today.Date.ToString("dd/MM/yyyy")
             LoadYear()
 
             ddlYear.SelectedValue = Request.Cookies("CANEYEAR").Value
@@ -22,7 +20,6 @@ Public Class Price
             LoadCaneType()
             setDate()
 
-            'LoadPriceList()
         End If
     End Sub
     Private Sub LoadYear()
@@ -84,12 +81,28 @@ Public Class Price
 
     Private Sub setDate()
         If ddlYear.SelectedValue = "0" Then
-            txtStartDate.Text = "01/01/" & Today.Year + 542
-            txtEndDate.Text = Today.Date.ToString("dd/MM/yyyy")
+            txtStartDate.Text = "01/01/" & (Today.Year + 543)
+            txtEndDate.Text = Today.Date.ToString("dd/MM/") & (Today.Year + 543)
         Else
-            txtStartDate.Text = "01/01/" & ddlYear.SelectedValue
-            txtEndDate.Text = "01/12/" & StrNull2Zero(ddlYear.SelectedValue) + 1
+            Dim periodYear As Integer = StrNull2Zero(ddlYear.SelectedValue)
+            dt = ctlPeriod.PeriodTime_GetByYear(periodYear)
+            If dt.Rows.Count > 0 Then
+                txtStartDate.Text = FormatPeriodThaiDate(dt.Rows(0)("StartDate"))
+                txtEndDate.Text = FormatPeriodThaiDate(dt.Rows(0)("EndDate"))
+            Else
+                txtStartDate.Text = "01/01/" & ddlYear.SelectedValue
+                txtEndDate.Text = "01/12/" & (periodYear + 1)
+            End If
         End If
         LoadPriceList()
     End Sub
+
+    Private Shared Function FormatPeriodThaiDate(value As Object) As String
+        If value Is Nothing OrElse Convert.IsDBNull(value) Then
+            Return ""
+        End If
+
+        Dim parsedDate As DateTime = Convert.ToDateTime(value)
+        Return parsedDate.ToString("dd/MM/") & (parsedDate.Year + 543).ToString()
+    End Function
 End Class

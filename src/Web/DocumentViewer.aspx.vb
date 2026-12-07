@@ -1,3 +1,5 @@
+Imports DevExpress.XtraReports.UI
+
 Public Class DocumentViewer
     Inherits System.Web.UI.Page
 
@@ -5,168 +7,94 @@ Public Class DocumentViewer
         If IsNothing(Request.Cookies("KDP")) Then
             Response.Redirect("Default.aspx")
         End If
-        LoadReport(Request("r"))
+
+        If Not IsPostBack Then
+            LoadReport(Request("r"))
+        End If
     End Sub
 
     Private Sub LoadReport(reportKey As String)
-        Dim report As Object
-        Dim ctlR As New ReportController
+        Dim report As XtraReport = Nothing
 
-        Select Case reportKey
-            Case "bill"
-                report = New rxBillReport()
+        Try
+            Select Case reportKey
+                Case "bill"
+                    Dim billNumber As String = Convert.ToString(Request("id")).Trim()
+                    If billNumber = "" Then
+                        ShowReportError("ไม่พบเลขที่ใบเสร็จสำหรับพิมพ์รายงาน")
+                        Return
+                    End If
+                    report = BillReportService.CreateBillReceiptReport(billNumber)
 
-                ' กำหนดค่า Parameter ให้รายงาน
-                report.Parameters("BillNumber").Value = Request("id")
+                Case "c1"
+                    Dim dates = RequireDateRange()
+                    report = BillReportService.CreateBillByCompanyReport(
+                        dates.Item1, dates.Item2, StrNull2Zero(Request("c")))
 
-                ' ผูกค่า @EmployeeID ของทุก StoredProc ให้ใช้ค่าจาก Report Parameter
-                Dim ds As DevExpress.DataAccess.Sql.SqlDataSource = DirectCast(report, rxBillReport).SqlDataSource1
-                For Each query As DevExpress.DataAccess.Sql.SqlQuery In ds.Queries
-                    For Each param As DevExpress.DataAccess.Sql.QueryParameter In query.Parameters
-                        If param.Name = "@BillNumber" Then
-                            param.Type = GetType(String)
-                            param.Value = Request("id")
-                        End If
-                    Next
-                Next
-            Case "c1"
-                report = New rxBillCompany()
+                Case "c2"
+                    Dim dates = RequireDateRange()
+                    report = BillReportService.CreateBillByCustomerReport(
+                        dates.Item1, dates.Item2, StrNull2Zero(Request("c")))
 
-                ' กำหนดค่า Parameter ให้รายงาน
-                report.Parameters("StartDate").Value = Request("b")
-                report.Parameters("EndDate").Value = Request("e")
-                report.Parameters("CompanyUID").Value = Request("c")
+                Case "c3"
+                    Dim dates = RequireDateRange()
+                    report = BillReportService.CreateBillByCaneReport(
+                        dates.Item1, dates.Item2, StrNull2Zero(Request("c")))
 
-                ' ผูกค่า @EmployeeID ของทุก StoredProc ให้ใช้ค่าจาก Report Parameter
-                Dim ds As DevExpress.DataAccess.Sql.SqlDataSource = DirectCast(report, rxBillCompany).SqlDataSource1
-                For Each query As DevExpress.DataAccess.Sql.SqlQuery In ds.Queries
-                    For Each param As DevExpress.DataAccess.Sql.QueryParameter In query.Parameters
-                        If param.Name = "@StartDate" Then
-                            param.Type = GetType(String)
-                            param.Value = Request("b")
-                        ElseIf param.Name = "@EndDate" Then
-                            param.Type = GetType(String)
-                            param.Value = Request("e")
-                        ElseIf param.Name = "@CompanyUID" Then
-                            param.Type = GetType(Integer)
-                            param.Value = Request("c")
-                        End If
-                    Next
-                Next
-            Case "c2"
-                report = New rxBillCustomer()
+                Case "c4"
+                    Dim dates = RequireDateRange()
+                    report = BillReportService.CreateBillByCarReport(
+                        dates.Item1, dates.Item2, Convert.ToString(Request("c")))
 
-                ' กำหนดค่า Parameter ให้รายงาน
-                report.Parameters("StartDate").Value = Request("b")
-                report.Parameters("EndDate").Value = Request("e")
-                report.Parameters("CustomerUID").Value = Request("c")
+                Case "c5"
+                    Dim dates = RequireDateRange()
+                    report = BillReportService.CreateBillSummaryReport(dates.Item1, dates.Item2)
 
-                Dim ds As DevExpress.DataAccess.Sql.SqlDataSource = DirectCast(report, rxBillCustomer).SqlDataSource1
-                For Each query As DevExpress.DataAccess.Sql.SqlQuery In ds.Queries
-                    For Each param As DevExpress.DataAccess.Sql.QueryParameter In query.Parameters
-                        If param.Name = "@StartDate" Then
-                            param.Type = GetType(String)
-                            param.Value = Request("b")
-                        ElseIf param.Name = "@EndDate" Then
-                            param.Type = GetType(String)
-                            param.Value = Request("e")
-                        ElseIf param.Name = "@CustomerUID" Then
-                            param.Type = GetType(Integer)
-                            param.Value = Request("c")
-                        End If
-                    Next
-                Next
-            Case "c3"
-                report = New rxBillCane()
+                Case "c6"
+                    Dim dates = RequireDateRange()
+                    report = BillReportService.CreateBillDeductReport(dates.Item1, dates.Item2)
 
-                ' กำหนดค่า Parameter ให้รายงาน
-                report.Parameters("StartDate").Value = Request("b")
-                report.Parameters("EndDate").Value = Request("e")
-                report.Parameters("CaneUID").Value = Request("c")
+                Case Else
+                    ShowReportError("ไม่รองรับประเภทรายงานที่ระบุ")
+                    Return
+            End Select
 
-                Dim ds As DevExpress.DataAccess.Sql.SqlDataSource = DirectCast(report, rxBillCane).SqlDataSource1
-                For Each query As DevExpress.DataAccess.Sql.SqlQuery In ds.Queries
-                    For Each param As DevExpress.DataAccess.Sql.QueryParameter In query.Parameters
-                        If param.Name = "@StartDate" Then
-                            param.Type = GetType(String)
-                            param.Value = Request("b")
-                        ElseIf param.Name = "@EndDate" Then
-                            param.Type = GetType(String)
-                            param.Value = Request("e")
-                        ElseIf param.Name = "@CaneUID" Then
-                            param.Type = GetType(String)
-                            param.Value = Request("c")
-                        End If
-                    Next
-                Next
-            Case "c4"
-                report = New rxBillCar()
+            report.RequestParameters = False
+            ASPxWebDocumentViewer1.OpenReport(report)
+        Catch ex As Exception
+            ShowReportError(FormatReportException(ex))
+        End Try
+    End Sub
 
-                ' กำหนดค่า Parameter ให้รายงาน
-                report.Parameters("StartDate").Value = Request("b")
-                report.Parameters("EndDate").Value = Request("e")
-                report.Parameters("CarRegisNumber").Value = Request("c")
+    Private Function RequireDateRange() As Tuple(Of String, String)
+        Dim startDate As String = Convert.ToString(Request("b")).Trim()
+        Dim endDate As String = Convert.ToString(Request("e")).Trim()
+        If startDate = "" OrElse endDate = "" Then
+            Throw New ApplicationException("กรุณาระบุช่วงวันที่เริ่มต้นและสิ้นสุด (b, e)")
+        End If
+        Return Tuple.Create(startDate, endDate)
+    End Function
 
-                Dim ds As DevExpress.DataAccess.Sql.SqlDataSource = DirectCast(report, rxBillCar).SqlDataSource1
-                For Each query As DevExpress.DataAccess.Sql.SqlQuery In ds.Queries
-                    For Each param As DevExpress.DataAccess.Sql.QueryParameter In query.Parameters
-                        If param.Name = "@StartDate" Then
-                            param.Type = GetType(String)
-                            param.Value = Request("b")
-                        ElseIf param.Name = "@EndDate" Then
-                            param.Type = GetType(String)
-                            param.Value = Request("e")
-                        ElseIf param.Name = "@CarRegisNumber" Then
-                            param.Type = GetType(String)
-                            param.Value = Request("c")
-                        End If
-                    Next
-                Next
-            Case "c5"
-                report = New rxBillSummary()
+    Private Shared Function FormatReportException(ex As Exception) As String
+        Dim message As String = ex.Message
+        Dim inner = ex.InnerException
+        While inner IsNot Nothing
+            If Not String.IsNullOrWhiteSpace(inner.Message) Then
+                message = inner.Message
+            End If
+            inner = inner.InnerException
+        End While
 
-                ' กำหนดค่า Parameter ให้รายงาน
-                report.Parameters("StartDate").Value = Request("b")
-                report.Parameters("EndDate").Value = Request("e")
+        If message.IndexOf("Could not find stored procedure", StringComparison.OrdinalIgnoreCase) >= 0 Then
+            message &= " — ตรวจสอบว่ามี stored procedure รายงานบนฐานข้อมูล kondongpu"
+        End If
+        Return message
+    End Function
 
-                Dim ds As DevExpress.DataAccess.Sql.SqlDataSource = DirectCast(report, rxBillSummary).SqlDataSource1
-                For Each query As DevExpress.DataAccess.Sql.SqlQuery In ds.Queries
-                    For Each param As DevExpress.DataAccess.Sql.QueryParameter In query.Parameters
-                        If param.Name = "@StartDate" Then
-                            param.Type = GetType(String)
-                            param.Value = Request("b")
-                        ElseIf param.Name = "@EndDate" Then
-                            param.Type = GetType(String)
-                            param.Value = Request("e")
-                        End If
-                    Next
-                Next
-            Case "c6"
-                report = New rxBillDeduct()
-
-                ' กำหนดค่า Parameter ให้รายงาน
-                report.Parameters("StartDate").Value = Request("b")
-                report.Parameters("EndDate").Value = Request("e")
-
-                Dim ds As DevExpress.DataAccess.Sql.SqlDataSource = DirectCast(report, rxBillDeduct).SqlDataSource1
-                For Each query As DevExpress.DataAccess.Sql.SqlQuery In ds.Queries
-                    For Each param As DevExpress.DataAccess.Sql.QueryParameter In query.Parameters
-                        If param.Name = "@StartDate" Then
-                            param.Type = GetType(String)
-                            param.Value = Request("b")
-                        ElseIf param.Name = "@EndDate" Then
-                            param.Type = GetType(String)
-                            param.Value = Request("e")
-                        End If
-                    Next
-                Next
-        End Select
-
-        ' 3. สั่งให้รายงานข้ามขั้นตอนการถามค่า Parameter จากผู้ใช้
-        report.RequestParameters = False
-
-        ASPxWebDocumentViewer1.OpenReport(report)
-
+    Private Sub ShowReportError(message As String)
+        Dim safeMessage As String = HttpUtility.JavaScriptStringEncode(message)
+        ScriptManager.RegisterStartupScript(Me.Page, Me.GetType(), "ReportError",
+                                            "openModalWarningInfo(this,'รายงาน','" & safeMessage & "');", True)
     End Sub
 
 End Class

@@ -364,7 +364,7 @@ Public Class CustomerModify
             ScriptManager.RegisterStartupScript(Me.Page, Me.GetType(), "MessageAlert", "openModalWarningInfo(this,'ผลการตรวจสอบ','เลขทะเบียนนี้มีในฐานข้อมูลแล้ว');", True)
             Exit Sub
         Else
-            ctlCus.CarRegistration_Add(txtCustomerID.Text, txtCarRegis.Text, "Q", Request.Cookies("UserID").Value)
+            ctlCus.CarRegistration_Add(txtCustomerID.Text, txtCarRegis.Text, "A", Request.Cookies("UserID").Value)
             ctlU.User_GenLogfile(Request.Cookies("Username").Value, ACTTYPE_ADD, "Cars", "เพิ่มทะเบียนรถลูกค้า :" & txtCarRegis.Text, "CusID=" & hdCustomerUID.Value & ",Name=" & txtName.Text & " " & txtSurname.Text)
             LoadCar()
             txtCarRegis.Text = ""

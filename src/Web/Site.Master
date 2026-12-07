@@ -10,7 +10,7 @@
     <meta name="description" content="">
     <meta name="author" content="">
 
-    <title><%: Page.Title %> - ระบบบริหารเงินกู้ ฅนดงพุ</title>
+    <title><%: Page.Title %> - ฅนดงพุ</title>
     <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
     <link href="https://fonts.googleapis.com/css?family=Sarabun:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Roboto|Varela+Round" rel="stylesheet">
@@ -231,7 +231,7 @@
                 </div>
                 <div class="app-header__content">
                     <div class="app-header-left header-appname">
-                        <div class="header-appname"><b>ระบบบริหารเงินกู้</b></div>
+                        <div class="header-appname"><b>ระบบบริหารการซื้อ-ขายอ้อย</b></div>
                         <div class="header-appname2">ฅนดงพุ</div>
                     </div>
 
@@ -343,7 +343,7 @@
                             </button>
                         </span>
                     </div>
-                    <div class="scrollbar-sidebar ps ps--active-y">
+                    <div class="scrollbar-sidebar">
                         <div class="app-sidebar__inner">
                             <ul class="vertical-nav-menu metismenu">                              
 
@@ -557,12 +557,6 @@
 
                             </ul>
                         </div>
-                        <div class="ps__rail-x" style="left: 0px; bottom: 0px;">
-                            <div class="ps__thumb-x" tabindex="0" style="left: 0px; width: 0px;"></div>
-                        </div>
-                        <div class="ps__rail-y" style="top: 0px; height: 909px; right: 0px;">
-                            <div class="ps__thumb-y" tabindex="0" style="top: 0px; height: 791px;"></div>
-                        </div>
                     </div>
                 </div>
                 <div class="app-main__outer">
@@ -710,6 +704,24 @@
 
     <script type="text/javascript" src="js/main.js"></script>
 
+    <script type="text/javascript">
+        $(function () {
+            function enableSidebarNativeScroll() {
+                var $sidebarScroll = $('.app-sidebar .scrollbar-sidebar');
+                if (!$sidebarScroll.length) {
+                    return;
+                }
+                $sidebarScroll.removeClass('ps ps--active-y ps--active-x');
+                $sidebarScroll.children('.ps__rail-x, .ps__rail-y').remove();
+            }
+
+            enableSidebarNativeScroll();
+            setTimeout(enableSidebarNativeScroll, 1200);
+            $(document).on('click', '.vertical-nav-menu a[href="#"]', function () {
+                setTimeout(enableSidebarNativeScroll, 400);
+            });
+        });
+    </script>
 
     <!-- fullCalendar -->
     <script src="bower_components/moment/moment.js"></script>

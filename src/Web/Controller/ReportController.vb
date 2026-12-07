@@ -210,5 +210,15 @@ Public Class ReportController
         ds = SqlHelper.ExecuteDataset(ConnectionString, GetFullyQualifiedName("RPT_BillDeduct"), StartDate, EndDate)
         Return ds.Tables(0)
     End Function
+
+    Public Function RPT_Bill_Get(BillNumber As String) As DataTable
+        ds = SqlHelper.ExecuteDataset(ConnectionString, GetFullyQualifiedName("RPT_Bill"), BillNumber)
+        Return ds.Tables(0)
+    End Function
+
+    Public Function RPT_BillDetail_Get(BillNumber As String) As DataTable
+        ds = SqlHelper.ExecuteDataset(ConnectionString, GetFullyQualifiedName("RPT_BillDetail"), BillNumber)
+        Return ds.Tables(0)
+    End Function
 #End Region
 End Class
