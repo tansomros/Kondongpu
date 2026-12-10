@@ -428,7 +428,7 @@
                           </ul>
                        </li>
 
-    <% End If %>
+  
 
                                 <li class="app-sidebar__heading">ระบบเงินกู้</li>
 
@@ -473,12 +473,7 @@
                                         <% End If %>                              
                                     </ul>
                                 </li>
-
-
-
-
-
-                                <% If CurrentRoleId <= 2 Then%>
+                                  
                                 
                                 <li class="app-sidebar__heading">Admin</li>
 

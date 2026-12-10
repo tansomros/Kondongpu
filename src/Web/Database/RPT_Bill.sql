@@ -50,7 +50,7 @@ BEGIN
            ISNULL(BD.BillReference, '') AS BillReference,
            ISNULL(BD.CarRegisNumber, '') AS CarRegisNumber,
            ISNULL(BD.CaneTypeUID, 0) AS CaneTypeUID,
-           CONVERT(varchar(50), ISNULL(BD.AccountId, '')) AS AccId,
+           ISNULL(TRY_CONVERT(int, BD.AccountId), 0) AS AccountId,
            ISNULL(BD.Weight, 0) AS Weight,
            ISNULL(BD.UnitPrice, 0) AS UnitPrice,
            ISNULL(BD.NetPrice, 0) AS NetPrice,

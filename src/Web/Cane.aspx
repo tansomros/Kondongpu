@@ -89,7 +89,7 @@
    <div class="col-md-2">
           <div class="form-group">
             <label>ID</label>
-              <asp:TextBox ID="txtUID" runat="server" cssclass="form-control text-center"  ReadOnly="True"></asp:TextBox>
+              <asp:TextBox ID="txtUID" runat="server" cssclass="form-control text-center"></asp:TextBox>
           </div>
         </div>         
 

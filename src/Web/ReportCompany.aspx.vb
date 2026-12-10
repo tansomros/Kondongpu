@@ -1,4 +1,3 @@
-
 Public Class ReportCompany
     Inherits System.Web.UI.Page
 

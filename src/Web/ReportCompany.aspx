@@ -109,7 +109,7 @@
                                 <tr>
                                     <td class="text-center"><% =String.Concat(row("nRow")) %></td>
                                     <td class="text-center"><% =Format(row("SendDate"), "dd/MM/yyyy") %></td>
-                                    <td class="text-center"><% =String.Concat(row("BillNumber")) %></td>
+                                    <td class="text-center"><% =String.Concat(row("BillReference")) %></td>
                                     <td class="text-left">
                                          <% If Request("rpt") = "C1" Or Request("rpt") = "C2" Then %>
                                                <%  =String.Concat(row("CarRegisNumber")) %>

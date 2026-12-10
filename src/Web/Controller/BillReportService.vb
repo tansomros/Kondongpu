@@ -104,14 +104,52 @@ Public Module BillReportService
 
     Public Function CreateBillDeductReport(startDate As String, endDate As String) As rxBillDeduct
         Dim controller As New ReportController()
+        Dim table = PrepareBillDeductTable(controller.RPT_BillDeduct(startDate, endDate))
         Return BuildSingleQueryReport(Of rxBillDeduct)(
-            controller.RPT_BillDeduct(startDate, endDate),
+            table,
             "RPT_BillDeduct",
             Sub(report)
                 report.Parameters("StartDate").Value = startDate
                 report.Parameters("EndDate").Value = endDate
             End Sub)
     End Function
+
+    ''' <summary>เรียงตาม AccountId ก่อน bind และแปลงคอลัมน์ AccId เก่า (ถ้ามี) เป็น AccountId</summary>
+    Private Function PrepareBillDeductTable(source As DataTable) As DataTable
+        If source Is Nothing Then
+            Return New DataTable("RPT_BillDeduct")
+        End If
+        If source.Rows.Count = 0 Then
+            Return source
+        End If
+
+        EnsureBillDeductAccountIdColumn(source)
+
+        If Not source.Columns.Contains("AccountId") Then
+            Return source
+        End If
+
+        Dim sortColumns As New List(Of String) From {"AccountId"}
+        If source.Columns.Contains("BillDate") Then sortColumns.Add("BillDate")
+        If source.Columns.Contains("BillNumber") Then sortColumns.Add("BillNumber")
+        source.DefaultView.Sort = String.Join(", ", sortColumns) & " ASC"
+        Return source.DefaultView.ToTable()
+    End Function
+
+    Private Sub EnsureBillDeductAccountIdColumn(table As DataTable)
+        If table.Columns.Contains("AccountId") Then
+            Return
+        End If
+        If Not table.Columns.Contains("AccId") Then
+            Return
+        End If
+
+        table.Columns.Add("AccountId", GetType(Integer))
+        For Each row As DataRow In table.Rows
+            row("AccountId") = StrNull2Zero(row("AccId"))
+        Next
+        table.Columns.Remove("AccId")
+    End Sub
 
     Private Function BuildSingleQueryReport(Of T As {XtraReport, New})(
             sourceTable As DataTable,
